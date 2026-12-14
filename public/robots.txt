@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://arsolution.tech/sitemap.xml
+Sitemap: https://arsolutionbd.netlify.app/sitemap.xml
