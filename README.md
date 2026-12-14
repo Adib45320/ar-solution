@@ -1,73 +1,83 @@
-# React + TypeScript + Vite
+# AR Solution — React Bits · Content & Client Cleanup (V22)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This release is the **real React 19 / TypeScript / Vite application**, not the simplified HTML preview. It adds the November 2026 brand/client content corrections requested for AR Solution. It preserves **all 16 original React Bits component files (plus their component styles)** from the source supplied by GPT Work. The refined dark-blue visual system is retained.
 
-Currently, two official plugins are available:
+## Quick start (Windows)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. Extract the ZIP. Do **not** open `index.html` by double-clicking it (Vite needs a server).
+2. Install [Node.js](https://nodejs.org/) 22 or later if it is not already installed.
+3. Double-click **`RUN_LOCAL.cmd`**. It installs packages if needed and starts Vite with the browser opened automatically.
+4. To produce a Netlify Drop ZIP, double-click **`BUILD_FOR_NETLIFY.cmd`**. Once the build completes, upload the resulting **`AR_Solution_ReactBits_Netlify_Drop.zip`** to https://app.netlify.com/drop.
 
-## React Compiler
+**DO NOT upload the source ZIP straight to Netlify Drop** — Netlify Drop expects a pre-built website. The previous standalone preview deliberately omitted React Bits and is superseded by this source.
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+## Deploy directly from Git (preferred)
 
-## Expanding the ESLint configuration
+Commit this project (not node_modules) to a Git repository and connect the repository in Netlify. `netlify.toml` provides:
+- Build command: `npm run build`
+- Publish folder: `dist`
+- Node version: 22
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Netlify installs dependencies and builds the real animated React app automatically on Git deployment. `scripts/static-pages.mjs` generates direct entrypoints for `/services/`, `/work/`, `/about/`, `/contact/`, and the 404 page.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## React Bits restored (source component names)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+| Component | Usage |
+| --- | --- |
+| WebThreads | Hero atmospheric WebGL background |
+| LightTunnel | Cinematic transition section |
+| MagicBento | Services section |
+| ScrollExpand | Suvastu feature |
+| ScrollStack | Four-stage process |
+| PillNav | Desktop navigation |
+| StaggeredMenu | Mobile menu |
+| LogoLoop | Partner carousel |
+| SpecularButton | Main calls to action and contact form |
+| SplitText | Hero heading |
+| BlurText | Hero supporting text |
+| GradientText | Hero emphasis |
+| ScrollReveal | Intro statement |
+| AnimatedContent | Entrance transitions |
+| Magnet | Hero secondary CTA |
+| GlareHover | Portfolio project previews |
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+These **real components** are imported by the corresponding React files and kept intact rather than replaced by CSS substitutes. The video in the Suvastu section is preserved as an authentic local asset.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Tech notes
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- `src/components/` — original component implementations, unchanged
+- `src/sections/`, `src/layout/` — actual React sections and routes
+- `src/style.css`, `src/refinement.css` — styling and refined design
+- `public/assets/` — genuine media, logos and local video
+- `npm run lint` / `npm run build` — development checks
+- `netlify.toml` — Git-connected Netlify build configuration
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Verification and limitations
+
+The restored package was structurally audited to verify all original React Bits implementations and usages, TypeScript/TSX syntax transpilation, media assets and deployment scripts. **A full npm install/build or live browser-based verification could not be completed in the provided environment because npm registry networking was unavailable.** Run `BUILD_FOR_NETLIFY.cmd` on your Windows PC to execute the full build before deployment. WebGL visuals require a WebGL2-capable browser; the app retains a tasteful static fallback without public-facing diagnostic text.
+
+Do not deploy over the existing production domain without reviewing the new site first.
+
+## V22 improvements
+
+- Removed the decorative `AR/ INDEPENDENT DIGITAL STUDIO` ribbon and the old-website partner disclaimer.
+- Deleted Exam Essentials from the carousel and the production assets.
+- Put Suvastu Real Estate Ltd., Stickify BD, DARK 2.0 and Enzotec Filtration at the front of the brand/product belt.
+- Used original project media to obtain Suvastu, Stickify and DARK brand marks. **Official Enzotec logo is still needed.** Until supplied, Enzotec appears as plain text, not an imitation mark.
+- Corrected Suvastu's category filtering on the Work page; preserved Scroll Expand and fixed video lifecycle on filter changes.
+- Replaced the Enzotec placeholder text with a purposeful type-led section.
+- Removed debug-like technical captions around the Suvastu media and architecture concept.
+
+## Verification
+
+Run `npm run verify:content` without installing dependencies. It checks critical content and component preservation. For complete verification run `npm ci`, `npm run lint`, `npm run build` and inspect in a browser. The source package is **not** a pre-built Netlify Drop site.
+
+## V23 — Legal / rights update
+
+- Added three React pages: `/privacy/`, `/terms/`, `/intellectual-property/`.
+- Linked them from every footer and from the contact form where relevant.
+- Added copyright and third-party ownership qualifications; maintained existing client categories.
+- Published the current direct email/WhatsApp enquiry behaviour rather than pretending the contact form sends automatically.
+- Updated canonical URLs to `arsolution.tech` and included all 8 routes in the static generator and sitemap.
+- No React Bits animation files were removed or replaced.
+- **Read `LEGAL_REVIEW_BEFORE_PUBLISHING.md` and `THIRD_PARTY_NOTICES.md` before publishing.** These drafts require owner verification and local legal review.

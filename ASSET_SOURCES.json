@@ -1,0 +1,118 @@
+[
+  {
+    "name": "Illusive Canvas",
+    "url": "https://arsolution.tech/partners/illusive%20canvas.jpg",
+    "file": "illusive-canvas.jpg",
+    "size": 34351,
+    "type": "image/jpeg",
+    "optimized_file": "illusive-canvas.webp"
+  },
+  {
+    "name": "Maze",
+    "url": "https://arsolution.tech/partners/maze.jpg",
+    "file": "maze.jpg",
+    "size": 376366,
+    "type": "image/jpeg",
+    "optimized_file": "maze.webp"
+  },
+  {
+    "name": "eHub",
+    "url": "https://arsolution.tech/partners/ehub.jpg",
+    "file": "ehub.jpg",
+    "size": 77126,
+    "type": "image/jpeg",
+    "optimized_file": "ehub.webp"
+  },
+  {
+    "name": "Bangla Bahini",
+    "url": "https://arsolution.tech/partners/banglabahini.jpg",
+    "file": "banglabahini.jpg",
+    "size": 221672,
+    "type": "image/jpeg",
+    "optimized_file": "banglabahini.webp"
+  },
+  {
+    "name": "Ektu Opinion",
+    "url": "https://arsolution.tech/partners/ektuopinion.jpg",
+    "file": "ektuopinion.jpg",
+    "size": 70966,
+    "type": "image/jpeg",
+    "optimized_file": "ektuopinion.webp"
+  },
+  {
+    "name": "Eminent Clothing",
+    "url": "https://arsolution.tech/partners/eminentclothing.jpg",
+    "file": "eminentclothing.jpg",
+    "size": 36294,
+    "type": "image/jpeg",
+    "optimized_file": "eminentclothing.webp"
+  },
+  {
+    "name": "Kit Castillo",
+    "url": "https://arsolution.tech/partners/kitcastillo.jpg",
+    "file": "kitcastillo.jpg",
+    "size": 142225,
+    "type": "image/jpeg",
+    "optimized_file": "kitcastillo.webp"
+  },
+  {
+    "name": "Los Galaticos",
+    "url": "https://arsolution.tech/partners/losgalaticos.jpg",
+    "file": "losgalaticos.jpg",
+    "size": 58112,
+    "type": "image/jpeg",
+    "optimized_file": "losgalaticos.webp"
+  },
+  {
+    "name": "Nishonkoch",
+    "url": "https://arsolution.tech/partners/nishonkoch.png",
+    "file": "nishonkoch.png",
+    "size": 54478,
+    "type": "image/png",
+    "optimized_file": "nishonkoch.webp"
+  },
+  {
+    "name": "Tutors Intelligence",
+    "url": "https://arsolution.tech/partners/tutorsintelligence.jpg",
+    "file": "tutorsintelligence.jpg",
+    "size": 16995,
+    "type": "image/jpeg",
+    "optimized_file": "tutorsintelligence.webp"
+  },
+  {
+    "name": "Artistry",
+    "url": "https://arsolution.tech/partners/artistry.jpg",
+    "file": "artistry.jpg",
+    "size": 59490,
+    "type": "image/jpeg",
+    "optimized_file": "artistry.webp"
+  },
+  {
+    "name": "Suvastu hero video",
+    "url": "https://suvastu-demo.netlify.app/assets/suvastu-hero-cinematic.mp4",
+    "file": "suvastu-hero-cinematic.mp4",
+    "size": 6744520,
+    "type": "video/mp4"
+  },
+  {
+    "name": "Suvastu mobile hero video",
+    "url": "https://suvastu-demo.netlify.app/assets/suvastu-hero-cinematic-mobile.mp4",
+    "file": "suvastu-hero-cinematic-mobile.mp4",
+    "size": 2868887,
+    "type": "video/mp4"
+  },
+  {
+    "name": "Suvastu hero poster",
+    "url": "https://suvastu-demo.netlify.app/assets/suvastu-akber-center-dhanmondi.webp",
+    "file": "suvastu-poster.webp",
+    "size": 592230,
+    "type": "image/webp"
+  },
+  {
+    "name": "Suvastu logo",
+    "url": "https://suvastu-demo.netlify.app/assets/suvastu-logo.webp",
+    "file": "suvastu-logo.webp",
+    "size": 4084,
+    "type": "image/webp"
+  }
+]

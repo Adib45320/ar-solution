@@ -1,17 +1,2 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react-swc'
-
-// https://vite.dev/config/
-export default defineConfig({
-  plugins: [react()],
-  preview: {
-    port: 4173,
-    strictPort: true,
-  },
-  server: {
-    port: 5173,
-    strictPort: true,
-    host: true,
-    origin: "http://localhost:5173",
-  },
-})
+import {defineConfig} from 'vite';
+export default defineConfig({build:{rollupOptions:{output:{manualChunks:{motion:['motion/react'],gsap:['gsap','@gsap/react'] }},onwarn(warning,warn){if(warning.code==='MODULE_LEVEL_DIRECTIVE'&&warning.message.includes('use client'))return;warn(warning)}}}});

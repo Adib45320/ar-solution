@@ -1,0 +1,30 @@
+{
+  "source": "AR_Solution_Source(1).zip original React Bits components",
+  "reactBitsComponents": [
+    "AnimatedContent",
+    "BlurText",
+    "GlareHover",
+    "GradientText",
+    "LightTunnel",
+    "LogoLoop",
+    "MagicBento",
+    "Magnet",
+    "PillNav",
+    "ScrollExpand",
+    "ScrollReveal",
+    "ScrollStack",
+    "SpecularButton",
+    "SplitText",
+    "StaggeredMenu",
+    "WebThreads"
+  ],
+  "pages": [
+    "/",
+    "/services/",
+    "/work/",
+    "/about/",
+    "/contact/"
+  ],
+  "deployment": "Netlify build from Git or BUILD_FOR_NETLIFY.cmd; source ZIP cannot be uploaded directly to Netlify Drop",
+  "webGL": "real components, with graceful static fallback"
+}

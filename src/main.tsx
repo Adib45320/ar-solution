@@ -1,10 +1,13 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.tsx'
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+import {useEffect} from 'react';
+import {createRoot} from 'react-dom/client';
+import {Header,Footer,PageIntro,Closing} from './layout/Shared';
+import {Hero,PartnerBelt,Introduction,Tunnel,Architecture,Process,AboutStatement,AboutDetails} from './sections/Studio';
+import {ServicesBento,ServiceDetails} from './sections/Services';
+import {Portfolio} from './sections/Portfolio';
+import {ContactSection} from './sections/Contact';
+import {LegalPage} from './sections/Legal';
+import './style.css';
+import './refinement.css';
+const path=location.pathname.replace(/\/+$/,'')+'/'||'/';
+function App(){useEffect(()=>{const names:Record<string,string>={'/':'We build what’s next.','/services/':'Connected capabilities','/work/':'Selected work','/about/':'The studio','/contact/':'Start a conversation','/privacy/':'Privacy Policy','/terms/':'Terms of Use','/intellectual-property/':'Intellectual Property & Credits'};document.title='AR Solution — '+(names[path]||'Page not found');let next=0;const frame=requestAnimationFrame(()=>{next=requestAnimationFrame(()=>{if(location.hash){const target=document.getElementById(decodeURIComponent(location.hash.slice(1)));target?.scrollIntoView({behavior:'auto'});}})});return()=>{cancelAnimationFrame(frame);cancelAnimationFrame(next)};},[]);const home=path==='/';return <><a className="skip-link" href="#main">Skip to content</a><Header path={path}/><main id="main">{home?<><Hero/><PartnerBelt/><Introduction/><ServicesBento/><Tunnel/><Portfolio/><Architecture/><Process/><AboutStatement/><Closing/></>:path==='/services/'?<><PageIntro label="OUR CAPABILITIES" title={<>Different disciplines.<br/><span>One connected vision.</span></>} text="Design, technology and growth — connected around your business."/><ServiceDetails/><Closing/></>:path==='/work/'?<><PageIntro label="PORTFOLIO & EXPLORATIONS" title={<>Ambition,<br/><span>made tangible.</span></>} text="A selection of real client projects, our own products and clearly identified creative concepts."/><Portfolio full/><Architecture/><Closing/></>:path==='/about/'?<><PageIntro label="THE STUDIO / AR SOLUTION" title={<>Independent thinking.<br/><span>Shared ambition.</span></>} text="A multidisciplinary digital agency connecting creativity, technology and business growth."/><AboutDetails/><Process/><PartnerBelt/><Closing/></>:path==='/privacy/'?<LegalPage kind="privacy"/>:path==='/terms/'?<LegalPage kind="terms"/>:path==='/intellectual-property/'?<LegalPage kind="rights"/>:path==='/contact/'?<><PageIntro label="START A CONVERSATION" title={<>Have something<br/><span>ambitious in mind?</span></>} text="An idea, a challenge, a new chapter. Let’s explore the possibilities."/><ContactSection/></>:<><PageIntro label="404 / PAGE NOT FOUND" title="A different direction." text="This page isn’t here. Use the navigation to explore AR Solution."/><Closing/></>}</main><Footer/></>}
+createRoot(document.getElementById('root')!).render(<App/>);
