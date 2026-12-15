@@ -700,7 +700,7 @@ section,.architecture-band,.closing-section,.process-section,.partner-section,.t
 /* ---- Motion layer ---- */
 .pt-overlay{position:fixed;inset:0;z-index:9999;pointer-events:none;visibility:hidden}
 .pt-overlay.is-active{visibility:visible;pointer-events:all}
-.pt-layer{position:absolute;inset:0;transform:translateY(100%)}
+.pt-layer{position:absolute;inset:0}
 .pt-a{background:linear-gradient(135deg,#5227ff,#3b82f6)}
 .pt-b{background:radial-gradient(ellipse 60% 50% at 50% 50%,#0b1c3a,#020617 70%)}
 .pt-brand{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;opacity:0;visibility:hidden}
