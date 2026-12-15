@@ -644,3 +644,55 @@ p { line-height: 1.75; }
 .nf-links span{font-size:14px;color:var(--ar-text-muted)}
 @media(max-width:959px){.case-title,.case-story{grid-template-columns:1fr}.case-meta{grid-template-columns:1fr 1fr}.case-meta>div:nth-child(3){padding-left:0;border-left:0}.case-delivered ul{grid-template-columns:1fr 1fr}.nf-links{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.case-head{padding-top:130px}.case-title h1{font-size:clamp(42px,12vw,60px)}.case-highlights,.case-gallery,.case-delivered ul,.nf-links{grid-template-columns:1fr}.case-highlights{margin:36px 0 80px}.case-story,.case-gallery{margin-bottom:80px}.case-meta{grid-template-columns:1fr}.case-meta>div,.case-meta>div+div{padding:14px 0;border-left:0}.case-meta>div+div{border-top:1px solid #34537b55}}
+
+/* ---- Flow & spacing pass ---- */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+/* Seamless section transitions: bands fade in and out of the page colour */
+.architecture-band{border-block:0!important;background:radial-gradient(ellipse 40% 55% at 77% 51%,#183d783a,transparent 84%),linear-gradient(180deg,#020617 0%,#061329 16%,#07182f 50%,#061329 84%,#020617 100%)!important}
+.tunnel-section{background:linear-gradient(180deg,#020617,#030817 20%,#030817 80%,#020617)!important}
+.closing-section{border-top:0!important;background:linear-gradient(180deg,#020617 0%,#051026 30%,#06142c 62%,#041024 100%)!important}
+.ar-footer{border-top:0!important;background:linear-gradient(180deg,#041024 0%,#030b1b 40%,#020617 100%)!important}
+.ar-footer .footer-top{border-top:1px solid #34537b40;padding-top:56px}
+.page-intro,.case-head{border-bottom:0!important}
+.page-intro:after,.case-head:after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#34537b80 20%,#34537b80 80%,transparent)}
+/* Calmer rhythm: more air between sections and around headings */
+.section-heading{margin-bottom:clamp(44px,5vw,76px)!important}
+.section-heading h2{font-size:clamp(40px,5.2vw,82px)!important;line-height:1.04}
+.viz-page{padding-top:clamp(110px,12vw,170px)}
+.viz-grid,.viz-audience,.viz-gallery,.viz-gallery-wrap{margin-bottom:clamp(120px,13vw,190px)!important}
+.viz-grid{gap:22px}
+.viz-grid>div,.supporting-grid>div{height:100%}
+.viz-grid article,.supporting-grid article{height:100%;box-sizing:border-box;padding:clamp(30px,2.6vw,42px)}
+.viz-grid article h3{margin:34px 0 16px}
+.viz-grid article p{line-height:1.75}
+.closing{padding-block:clamp(130px,14vw,200px) clamp(120px,12vw,170px)!important}
+.case-highlights{margin:clamp(60px,7vw,100px) 0 clamp(120px,13vw,190px)}
+.case-story,.case-gallery{margin-bottom:clamp(120px,13vw,190px)}
+.case-delivered{margin-bottom:clamp(100px,11vw,160px)}
+.case-cta{margin-bottom:clamp(70px,8vw,110px)}
+.case-story{gap:clamp(50px,7vw,130px)}
+.case-story section{max-width:620px}
+.case-gallery{gap:24px}
+@media(max-width:700px){.section-heading{margin-bottom:36px!important}.section-heading h2{font-size:clamp(36px,10vw,50px)!important}.viz-page{padding-top:90px}.viz-grid,.viz-audience,.viz-gallery,.viz-gallery-wrap,.case-story,.case-gallery{margin-bottom:90px!important}.closing{padding-block:100px 90px!important}}
+
+/* Featured project: full, uncropped browser frame */
+.featured-project{padding-top:clamp(20px,3vw,40px)}
+.featured-project .project-intro{margin-bottom:clamp(36px,4vw,56px)}
+.featured-frame{display:block;border:1px solid #a5c7ff2e;border-radius:20px;overflow:hidden;background:#071329;box-shadow:0 50px 120px #000a,0 0 0 1px #0006;transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s,border-color .6s}
+.featured-frame img{display:block;width:100%;height:auto}
+.featured-frame:hover{transform:translateY(-6px);border-color:#76a6ed7a;box-shadow:0 60px 140px #000c,0 0 60px #3b82f622}
+.browser-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#0b1b38;border-bottom:1px solid #203759;color:#96aacb;font-size:12px}
+.browser-bar i{width:9px;height:9px;border-radius:50%;background:#2a4570}
+.browser-bar span{flex:1;text-align:center;letter-spacing:.03em}
+.featured-project .feature-meta{margin-top:clamp(28px,3vw,40px)}
+
+/* Seamless edges everywhere: every band starts and ends on the page colour */
+.process-section{border-top:0!important;background:radial-gradient(ellipse 50% 40% at 50% 45%,#0d214233,transparent 80%),linear-gradient(180deg,#020617 0%,#071224 14%,#0a1b35 55%,#071224 86%,#020617 100%)!important}
+.partner-section{border-block:0!important;background:linear-gradient(180deg,#020617,#081528 30%,#081528 70%,#020617)!important}
+.closing-section{background:linear-gradient(180deg,#020617 0%,#051026 28%,#06142c 58%,#040d20 82%,#020617 100%)!important}
+.ar-footer{background:transparent!important}
+.ar-footer .footer-top{border-top:1px solid #34537b40}
+.page-intro-bg,.case-head .page-intro-bg{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+section,.architecture-band,.closing-section,.process-section,.partner-section,.tunnel-section{transition:none}
