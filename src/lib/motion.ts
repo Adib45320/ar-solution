@@ -11,7 +11,7 @@ function getOverlay(){
   overlay=document.createElement('div');
   overlay.className='pt-overlay';
   overlay.setAttribute('aria-hidden','true');
-  overlay.innerHTML='<div class="pt-layer pt-a"></div><div class="pt-layer pt-b"></div><div class="pt-brand"><img src="/assets/ar-solution-logo.png" alt="" width="64" height="64"/><span>AR SOLUTION</span></div>';
+  overlay.innerHTML='<div class="pt-layer pt-b"></div><div class="pt-brand"><img src="/assets/ar-solution-logo.png" alt="" width="64" height="64"/><span>AR SOLUTION</span></div>';
   document.body.appendChild(overlay);
   gsap.set(overlay.querySelectorAll('.pt-layer'),{y:0,yPercent:100});
   return overlay;
@@ -24,10 +24,10 @@ export function navigate(href:string){
   if(url.pathname===location.pathname&&url.hash){location.assign(url.href);return}
   const o=getOverlay();o.classList.add('is-active');
   const tl=gsap.timeline({onComplete:()=>location.assign(url.href)});
-  tl.set(o.querySelectorAll('.pt-layer'),{y:0,yPercent:100})
-    .to(o.querySelector('.pt-a'),{yPercent:0,duration:.55,ease:'power4.inOut'})
-    .to(o.querySelector('.pt-b'),{yPercent:0,duration:.55,ease:'power4.inOut'},'-=.42')
-    .fromTo(o.querySelector('.pt-brand'),{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:.3,ease:'power2.out'},'-=.25');
+  tl.set(o.querySelector('.pt-b'),{y:0,yPercent:100})
+    .set(o.querySelector('.pt-brand'),{autoAlpha:0,y:20})
+    .to(o.querySelector('.pt-b'),{yPercent:0,duration:.6,ease:'power4.inOut'})
+    .to(o.querySelector('.pt-brand'),{autoAlpha:1,y:0,duration:.3,ease:'power2.out'},'-=.2');
   try{sessionStorage.setItem('ar-pt','1')}catch{/* storage unavailable */}
 }
 
@@ -37,7 +37,6 @@ function revealPage(){
   if(!came){root.classList.remove('pt-pending');return}
   const o=getOverlay();o.classList.add('is-active');
   // Arrival: only the dark panel (with the logo) is on screen, then it lifts away in one clean move.
-  gsap.set(o.querySelector('.pt-a'),{y:0,yPercent:-100});
   gsap.set(o.querySelector('.pt-b'),{y:0,yPercent:0});
   gsap.set(o.querySelector('.pt-brand'),{autoAlpha:1,y:0});
   root.classList.remove('pt-pending');
