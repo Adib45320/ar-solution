@@ -78,6 +78,6 @@ Run `npm run verify:content` without installing dependencies. It checks critical
 - Linked them from every footer and from the contact form where relevant.
 - Added copyright and third-party ownership qualifications; maintained existing client categories.
 - Published the current direct email/WhatsApp enquiry behaviour rather than pretending the contact form sends automatically.
-- Updated canonical URLs to `arsolution.tech` and included all 8 routes in the static generator and sitemap.
+- Updated canonical URLs to `arsolutionbd.netlify.app` (arsolution.tech is no longer owned) and included all 8 routes in the static generator and sitemap.
 - No React Bits animation files were removed or replaced.
 - **Read `LEGAL_REVIEW_BEFORE_PUBLISHING.md` and `THIRD_PARTY_NOTICES.md` before publishing.** These drafts require owner verification and local legal review.

@@ -35,6 +35,6 @@
 3. Double-click `RUN_LOCAL.cmd` to run the real React app and inspect it.
 4. Check homepage, Work filters, carousel, mobile menu, the video, all routes, and the contact handoff.
 5. Double-click `BUILD_FOR_NETLIFY.cmd`; only upload the *generated build ZIP* to Netlify Drop if the production build passes.
-6. First deploy to a staging Netlify URL. Do not overwrite arsolution.tech until you approve the design.
+6. First deploy to a staging Netlify URL. Do not overwrite arsolutionbd.netlify.app until you approve the design.
 
 The source ZIP cannot be deployed using Netlify Drop without building. A Git-connected Netlify site can build from this source using `netlify.toml`.

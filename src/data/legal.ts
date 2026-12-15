@@ -6,7 +6,7 @@ export const legalDocuments:Record<'privacy'|'terms'|'rights',Document> = {
   intro:'How AR Solution handles information when you visit our website or contact the studio.',
   sections:[
    {id:'who-we-are',title:'Who we are',paragraphs:[
-    'AR Solution is a Bangladesh-based digital agency. This policy concerns the public website at arsolution.tech, not the separate websites, platforms or applications we build for clients.',
+    'AR Solution is a Bangladesh-based digital agency. This policy concerns the public website at arsolutionbd.netlify.app, not the separate websites, platforms or applications we build for clients.',
     'For privacy questions or requests about personal information, contact arsolution45320@gmail.com.'
    ]},
    {id:'information',title:'Information involved',paragraphs:[
@@ -47,7 +47,7 @@ export const legalDocuments:Record<'privacy'|'terms'|'rights',Document> = {
   intro:'The conditions for browsing and using AR Solution’s public portfolio and website.',
   sections:[
    {id:'scope',title:'Scope',paragraphs:[
-    'These terms apply to the public website at arsolution.tech. Please use the website lawfully and respectfully. If you do not agree with these terms, you may stop using it.',
+    'These terms apply to the public website at arsolutionbd.netlify.app. Please use the website lawfully and respectfully. If you do not agree with these terms, you may stop using it.',
     'These terms do not replace any signed proposal, statement of work, purchase order, licence agreement or other service contract. Project fees, deliverables, timelines, warranties, support and ownership are defined in the applicable written agreement.'
    ]},
    {id:'content',title:'Content and ownership',paragraphs:[
