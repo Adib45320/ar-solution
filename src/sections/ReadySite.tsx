@@ -7,7 +7,8 @@ export const rsOrder=(plan?:string)=>WA+encodeURIComponent(plan?`Hi AR Solution,
 
 const templates=[
   {name:'Real estate developer',desc:'Cinematic scroll storytelling, sideways project gallery, site-visit booking and landowner (joint venture) enquiries on WhatsApp.',img:'/readysite/demos/real-estate/img/picc-waterfront.webp',demo:'/readysite/demos/real-estate/',live:true},
-  {name:'Restaurant & café',desc:'Menu with Bangla/English switch, signature dishes, WhatsApp table booking, catering enquiries and map.',img:'/readysite/demos/restaurant/img/hero.webp',demo:'/readysite/demos/restaurant/',live:true},
+  {name:'Café & coffee shop',desc:'No photoshoot needed: bold type, a day-in-the-life scroll that changes colour by the hour, signature drinks, Bangla/English menu and WhatsApp orders.',img:'/readysite/demos/cafe/thumb.webp',demo:'/readysite/demos/cafe/',live:true},
+  {name:'Restaurant',desc:'Menu with Bangla/English switch, signature dishes, WhatsApp table booking, catering enquiries and map.',img:'/readysite/demos/restaurant/img/hero.webp',demo:'/readysite/demos/restaurant/',live:true},
   {name:'Clinic & doctor',desc:'Doctors, services, visiting hours and appointment requests on WhatsApp.',live:false},
   {name:'Coaching centre',desc:'Courses, batches, teachers, results and admission enquiries.',live:false},
   {name:'Boutique & F-commerce',desc:'Product showcase, prices, size guide and order on WhatsApp or Messenger.',live:false},

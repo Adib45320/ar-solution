@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADDA — Café in Dhanmondi (ReadySite demo)</title>
+<meta name="description" content="Demo café website by AR Solution ReadySite. Adda is a fictional café used to show the template.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16110e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,500;125,800;125,900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16110e;--cream:#efe2cf;--latte:#c98a55;--rust:#a9482a;--night:#151826;--muted:rgba(239,226,207,.55);--line:rgba(239,226,207,.14);
+--wide:'Archivo','Arial Black',sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace;--bn:'Hind Siliguri',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--ink);color:var(--cream);font-family:var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.is-loading{overflow:hidden}
+html[lang=bn] body{font-family:var(--bn)}
+a{color:inherit;text-decoration:none}
+em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;color:var(--latte)}
+html[lang=bn] em{font-family:var(--bn);font-style:normal;font-weight:700}
+.wide{font-family:var(--wide);font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:.95}
+html[lang=bn] .wide{font-family:var(--bn);font-weight:700;letter-spacing:0;line-height:1.15}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+html[lang=bn] .mono{font-family:var(--bn);letter-spacing:.02em;font-size:13px}
+.wrap{padding:0 clamp(18px,3.2vw,40px)}
+/* grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:100;background:#0e0a08;display:grid;place-items:center}
+.ld-mark{position:relative;font-size:clamp(70px,16vw,220px)}
+.ld-mark span{display:block}
+.ld-out{color:transparent;-webkit-text-stroke:1px rgba(239,226,207,.28)}
+.ld-fill{position:absolute;inset:0;color:var(--cream);clip-path:inset(100% 0 0 0)}
+.ld-foot{position:absolute;left:clamp(18px,3.2vw,40px);right:clamp(18px,3.2vw,40px);bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;color:var(--muted)}
+.ld-num{font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:clamp(56px,9vw,110px);color:var(--cream);line-height:.8}
+.ld-num sup{font-family:var(--mono);font-size:12px;vertical-align:top;margin-left:4px;color:var(--muted)}
+
+/* header */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(18px,3.2vw,40px);mix-blend-mode:difference;color:#fff}
+.logo{font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:22px;letter-spacing:.02em}
+.clock{display:flex;align-items:center;gap:8px}.clock i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.nav{display:flex;align-items:center;gap:22px}
+.nav a.lk{position:relative}
+.nav a.lk::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s}
+.nav a.lk:hover::after{transform:scaleX(1);transform-origin:left}
+.pill{border:1px solid currentColor;border-radius:99px;padding:10px 18px}
+.lang{cursor:pointer;background:none;border:1px solid currentColor;color:inherit;border-radius:99px;padding:9px 12px}
+@media(max-width:760px){.nav a.lk,.clock{display:none}.nav{gap:10px}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:space-between;padding:96px clamp(18px,3.2vw,40px) 28px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 35% at 50% 50%,rgba(201,138,85,.38),transparent 70%);pointer-events:none}
+.hero-meta{position:relative;display:flex;justify-content:space-between;color:var(--muted);gap:12px}
+.hero-mark{position:relative;font-size:clamp(84px,25vw,420px);text-align:center;line-height:.8;white-space:nowrap}
+.hero-mark .ch{display:inline-block;background:linear-gradient(180deg,#f6ead8 20%,#d9a877);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:.04em 0}
+.hero-foot{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.hero-foot .tag{font-size:clamp(18px,2vw,26px);line-height:1.1}
+.hero-foot .wide{font-size:clamp(18px,2vw,26px)}
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--muted)}
+.scroll-cue b{width:1px;height:48px;background:linear-gradient(var(--cream),transparent);animation:cue 2s infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero-foot .r{text-align:right;color:var(--muted)}
+@media(max-width:760px){.hero-meta .mid,.scroll-cue{display:none}}
+
+/* section label */
+.sec-lab{display:flex;gap:22px;padding-bottom:18px;border-bottom:1px solid var(--line);color:var(--muted);margin-bottom:clamp(40px,7vw,90px)}
+
+/* manifest */
+.manifest{padding-block:clamp(90px,14vw,180px)}
+.mf{font-size:clamp(30px,5.2vw,74px);max-width:15.5em}
+.mf .w{display:inline-block;margin-right:.22em;opacity:.14}
+.mf-note{display:grid;grid-template-columns:1fr;max-width:30em;margin-top:56px;font-size:clamp(18px,1.6vw,22px);line-height:1.4;color:var(--muted)}
+.mf-note .mono{margin-top:16px;font-size:10px}
+
+/* marquee */
+.mq{border-block:1px solid var(--line);padding:clamp(22px,4vw,48px) 0;overflow:hidden;white-space:nowrap}
+.mq-row{display:inline-flex;align-items:center;gap:clamp(22px,3vw,48px);padding-right:clamp(22px,3vw,48px);font-size:clamp(44px,9vw,128px);animation:mq 30s linear infinite}
+.mq-row em{font-size:1.05em}.mq-row .st{font-size:.35em;color:var(--muted)}
+@keyframes mq{to{transform:translateX(-100%)}}
+
+/* day */
+.day{position:relative;height:100svh;overflow:hidden;background:#3b2a20}
+.day-head{position:absolute;top:84px;left:clamp(18px,3.2vw,40px);right:clamp(18px,3.2vw,40px);display:flex;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid currentColor;opacity:.75;z-index:2}
+.day-track{display:flex;height:100%;width:400vw}
+.slot{width:100vw;height:100%;display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,40px);padding:0 6vw}
+.slot .num{font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:clamp(150px,30vw,420px);line-height:.8;-webkit-text-fill-color:transparent;-webkit-text-stroke:1.5px currentColor;opacity:.5}
+.slot .txt{max-width:420px}
+.slot .txt .mono{opacity:.8}
+.slot h3{font-size:clamp(40px,6vw,84px);margin:14px 0 4px}
+.slot h3 em{display:block;color:inherit;font-size:1.05em}
+.slot p{font-size:clamp(17px,1.6vw,21px);line-height:1.35;opacity:.85;margin-top:16px}
+.day-bar{position:absolute;left:clamp(18px,3.2vw,40px);right:clamp(18px,3.2vw,40px);bottom:26px;z-index:2}
+.day-bar .rail{height:1px;background:currentColor;opacity:.25}
+.day-bar .fill{position:absolute;left:0;top:0;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left}
+.day-bar ol{list-style:none;display:flex;justify-content:space-between;margin-top:12px}
+@media(max-width:760px){.slot{flex-direction:column;align-items:flex-start;justify-content:center}.slot .num{font-size:42vw}}
+
+/* signature strip */
+.sig{padding:clamp(90px,12vw,160px) 0 clamp(60px,8vw,100px)}
+.sig h2{font-size:clamp(40px,7vw,104px)}
+.sig-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
+.sig-sub p{max-width:26em;font-size:clamp(17px,1.5vw,20px);color:var(--muted);line-height:1.4}
+.strip{overflow:hidden;padding:8px 0}
+.strip-row{display:flex;gap:16px;width:max-content;animation:mq 45s linear infinite}
+.strip-row.rev{animation-direction:reverse;animation-duration:52s;margin-top:16px}
+.strip:hover .strip-row{animation-play-state:paused}
+.card{position:relative;width:clamp(210px,22vw,300px);aspect-ratio:4/5;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:translateY(-8px) rotate(-1.2deg)}
+.card .cup{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1/1.1;transform:translate(-50%,-56%)}
+.card .cup b{position:absolute;inset:18% 6% 0;background:rgba(255,255,255,.92);border-radius:6px 6px 40% 40%/6px 6px 30% 30%}
+.card .cup i{position:absolute;left:6%;right:6%;top:18%;height:16%;border-radius:50%;background:var(--liq);box-shadow:inset 0 3px 8px rgba(0,0,0,.25)}
+.card .cup s{position:absolute;right:-14%;top:34%;width:30%;height:32%;border:5px solid rgba(255,255,255,.92);border-left:0;border-radius:0 50% 50% 0}
+.card .cup u{position:absolute;left:30%;top:-8%;width:8px;height:22%;border-radius:8px;background:rgba(255,255,255,.4);filter:blur(2px);animation:steam 3s ease-in-out infinite}
+.card .cup u+u{left:56%;animation-delay:1.2s}
+.card.cold .cup s,.card.cold .cup u{display:none}
+.card.cold .cup b{inset:6% 14% 0;border-radius:4px 4px 14px 14px;background:rgba(255,255,255,.35);backdrop-filter:blur(2px)}
+.card.cold .cup i{left:14%;right:14%;top:30%;height:auto;bottom:0;border-radius:0 0 14px 14px;box-shadow:none}
+@keyframes steam{0%{transform:translateY(0);opacity:0}40%{opacity:.8}100%{transform:translateY(-26px);opacity:0}}
+.card .mono{font-size:10px;opacity:.85}
+.card h4{font-family:var(--wide);font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(18px,1.7vw,24px);line-height:1}
+html[lang=bn] .card h4{font-family:var(--bn);font-weight:700}
+.card .pr{display:flex;justify-content:space-between;align-items:flex-end;position:relative}
+.card .pr span{font-family:var(--serif);font-size:24px;font-style:italic}
+
+/* menu */
+.menu{padding-block:clamp(90px,12vw,160px)}
+.menu-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:6vw;align-items:start}
+.menu h2{font-size:clamp(46px,8vw,120px)}
+.menu h2 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.menu h2 .ln span{display:inline-block}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:44px 0 10px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.tab{background:none;border:1px solid var(--line);color:var(--cream);border-radius:99px;padding:12px 18px;cursor:pointer;transition:.3s}
+.tab sup{font-size:8px;margin-left:4px;opacity:.6}
+.tab.on{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.items{list-style:none}
+.item{display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px;padding:22px 0;border-bottom:1px solid var(--line)}
+.item h5{font-family:var(--wide);font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:clamp(22px,2.6vw,36px);grid-column:1/-1;transition:color .3s,transform .4s}
+html[lang=bn] .item h5{font-family:var(--bn);font-weight:700}
+.item:hover h5{color:var(--latte);transform:translateX(8px)}
+.item .d{display:flex;align-items:baseline;gap:10px;font-style:italic;color:var(--muted);font-size:17px}
+.item .d::after{content:"";flex:1;border-bottom:1px dotted rgba(239,226,207,.3);transform:translateY(-4px)}
+.item .p{font-family:var(--mono);font-size:15px}
+.item .p small{font-size:10px;color:var(--muted);margin-left:3px}
+.menu-side{position:sticky;top:110px;display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+.badge{width:150px;height:150px;animation:spin 18s linear infinite;color:var(--muted)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.order{display:inline-flex;align-items:center;gap:10px;background:var(--latte);color:var(--ink);border-radius:99px;padding:16px 24px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:transform .3s}
+.order:hover{transform:translateY(-3px)}
+.order+.order{background:none;color:var(--cream);border:1px solid var(--line)}
+.side-note{font-size:18px;line-height:1.4;color:var(--muted);max-width:20em}
+@media(max-width:900px){.menu-grid{grid-template-columns:1fr}.menu-side{position:static}}
+
+/* community */
+.comm{padding-block:clamp(90px,12vw,170px);text-align:center}
+.comm h2{font-size:clamp(46px,9.5vw,150px)}
+.comm h2 .l{display:inline-block}
+.comm p{max-width:30em;margin:36px auto 0;font-size:clamp(18px,1.7vw,23px);line-height:1.4;color:var(--muted)}
+.faces{display:flex;justify-content:center;gap:10px;margin-top:44px;flex-wrap:wrap}
+.faces span{border:1px solid var(--line);border-radius:99px;padding:10px 16px}
+
+/* visit */
+.visit{background:var(--cream);color:var(--ink);padding:clamp(90px,12vw,160px) 0 0;border-radius:28px 28px 0 0}
+.visit em{color:var(--rust)}
+.visit .sec-lab{color:rgba(22,17,14,.6);border-color:rgba(22,17,14,.15)}
+.visit h2{font-size:clamp(50px,10vw,160px)}
+.v-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:clamp(40px,6vw,80px);padding-bottom:clamp(60px,8vw,100px);border-bottom:1px solid rgba(22,17,14,.15)}
+.v-grid .mono{color:rgba(22,17,14,.55);margin-bottom:14px}
+.v-grid p{font-size:clamp(19px,1.7vw,23px);line-height:1.4}
+.visit .order{background:var(--ink);color:var(--cream)}
+.visit .order+.order{background:none;color:var(--ink);border-color:rgba(22,17,14,.25)}
+.v-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:40px}
+@media(max-width:760px){.v-grid{grid-template-columns:1fr}}
+.foot{background:var(--cream);color:var(--ink);padding:50px 0 28px;overflow:hidden}
+.foot .big{font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:27vw;line-height:.75;text-align:center;letter-spacing:-.02em;margin-top:30px}
+.foot-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:rgba(22,17,14,.6)}
+.demo-note{background:#0e0a08;color:var(--muted);text-align:center;padding:14px;font-family:var(--mono);font-size:11px;letter-spacing:.08em}
+.demo-note a{color:var(--latte);text-decoration:underline}
+.wa-fab{position:fixed;right:18px;bottom:18px;z-index:60;width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .4s,opacity .4s}
+.wa-fab.hide{transform:scale(.6);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.mf .w{opacity:1}}
+</style>
+</head>
+<body class="is-loading">
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-mark wide"><span class="ld-out">ADDA</span><span class="ld-fill" id="ldFill">ADDA</span></div>
+  <div class="ld-foot"><span class="mono" data-en="Brewing your cha…" data-bn="চা বানাচ্ছি…">Brewing your cha…</span><span class="ld-num" id="ldNum">000<sup>%</sup></span></div>
+</div>
+
+<header class="top">
+  <a class="logo" href="#top">ADDA</a>
+  <span class="clock mono"><i></i><span data-en="Dhanmondi" data-bn="ধানমন্ডি">Dhanmondi</span>&nbsp;<span id="clock">--:--</span></span>
+  <nav class="nav mono">
+    <a class="lk" href="#day" data-en="Day" data-bn="দিন">Day</a>
+    <a class="lk" href="#menu" data-en="Menu" data-bn="মেনু">Menu</a>
+    <button class="lang mono" id="lang" type="button">বাংলা</button>
+    <a class="pill" href="#visit" data-en="Visit" data-bn="আসুন">Visit</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-meta mono"><span data-en="(Café)" data-bn="(ক্যাফে)">(Café)</span><span class="mid" data-en="Dhanmondi — 8am till late" data-bn="ধানমন্ডি — সকাল ৮টা থেকে অনেক রাত">Dhanmondi — 8am till late</span><span>23°44′N 90°22′E</span></div>
+  <h1 class="hero-mark wide" aria-label="Adda — café in Dhanmondi"><span class="ch">A</span><span class="ch">D</span><span class="ch">D</span><span class="ch">A</span></h1>
+  <div class="hero-foot">
+    <p class="tag"><span class="wide" data-en="Cha you remember." data-bn="মনে রাখার মতো চা।">Cha you remember.</span><br><span class="wide" data-en="People you know." data-bn="চেনা মানুষ।">People you know.</span> <em data-en="since 2019" data-bn="২০১৯ থেকে">since 2019</em></p>
+    <div class="scroll-cue mono"><span data-en="Scroll" data-bn="স্ক্রল">Scroll</span><b></b></div>
+    <p class="r mono" data-en="Your corner<br>in the neighbourhood" data-bn="পাড়ার<br>আপনার কোণ">Your corner<br>in the neighbourhood</p>
+  </div>
+</section>
+
+<section class="manifest wrap" id="manifest">
+  <div class="sec-lab mono"><span>(01)</span><span data-en="Manifesto" data-bn="আমাদের কথা">Manifesto</span></div>
+  <p class="mf wide" id="mf" data-en="Adda is not an address. Adda is a *feeling.* A place where mornings start slow, where they know how you take your cha, and where every table has its own *story.*" data-bn="আড্ডা কোনো ঠিকানা না। আড্ডা একটা *অনুভূতি।* যেখানে সকাল শুরু হয় ধীরে, যেখানে সবাই জানে আপনি চা কেমন খান, আর প্রতিটা টেবিলের আছে নিজের *গল্প।*"></p>
+  <div class="mf-note"><span data-en="Come alone, leave with friends. The waiter knows your order before you sit down, and the uncle at the next table is already waving. That's how it goes here." data-bn="একা আসবেন, বন্ধু নিয়ে ফিরবেন। বসার আগেই ওয়েটার জানে আপনি কী নেবেন, আর পাশের টেবিলের আঙ্কেল হাত নাড়ছেন। এখানে এমনই হয়।">Come alone, leave with friends. The waiter knows your order before you sit down, and the uncle at the next table is already waving. That's how it goes here.</span><span class="mono" data-en="— The Adda crew" data-bn="— আড্ডা টিম">— The Adda crew</span></div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="mq-row wide" id="mqRow"></div><div class="mq-row wide" id="mqRow2"></div></div>
+
+<section class="day" id="day">
+  <div class="day-head mono"><span data-en="(02) — A day in Dhanmondi" data-bn="(০২) — ধানমন্ডিতে একটা দিন">(02) — A day in Dhanmondi</span><span data-en="Keep scrolling →" data-bn="স্ক্রল করতে থাকুন →">Keep scrolling →</span></div>
+  <div class="day-track" id="dayTrack">
+    <article class="slot"><span class="num">08</span><div class="txt"><span class="mono" data-en="01 / Morning · 08:00" data-bn="০১ / সকাল · ০৮:০০">01 / Morning · 08:00</span><h3 class="wide"><span data-en="First" data-bn="প্রথম">First</span><em data-en="cup of cha" data-bn="কাপ চা">cup of cha</em></h3><p data-en="The city is still yawning, and the dudh cha is already on the counter. Strong, sweet and exactly how you like it." data-bn="শহর তখনো হাই তুলছে, আর দুধ চা কাউন্টারে রেডি। কড়া, মিষ্টি, ঠিক যেমন আপনি পছন্দ করেন।">The city is still yawning, and the dudh cha is already on the counter. Strong, sweet and exactly how you like it.</p></div></article>
+    <article class="slot"><span class="num">13</span><div class="txt"><span class="mono" data-en="02 / Noon · 13:00" data-bn="০২ / দুপুর · ১৩:০০">02 / Noon · 13:00</span><h3 class="wide"><span data-en="Lunch" data-bn="লাঞ্চ">Lunch</span><em data-en="break" data-bn="ব্রেক">break</em></h3><p data-en="A club sandwich, an iced latte and twenty minutes just for you. The office can wait a little." data-bn="একটা ক্লাব স্যান্ডউইচ, আইসড লাতে আর বিশ মিনিট শুধু নিজের জন্য। অফিস একটু অপেক্ষা করুক।">A club sandwich, an iced latte and twenty minutes just for you. The office can wait a little.</p></div></article>
+    <article class="slot"><span class="num">18</span><div class="txt"><span class="mono" data-en="03 / Evening · 18:00" data-bn="০৩ / সন্ধ্যা · ১৮:০০">03 / Evening · 18:00</span><h3 class="wide"><span data-en="Adda" data-bn="আড্ডার">Adda</span><em data-en="o'clock" data-bn="সময়">o'clock</em></h3><p data-en="Friends arrive, chairs get pulled closer, singara come out hot. The best conversations start right here." data-bn="বন্ধুরা আসে, চেয়ার কাছে টানা হয়, গরম সিঙ্গারা আসে। সেরা আড্ডাগুলো এখানেই শুরু হয়।">Friends arrive, chairs get pulled closer, singara come out hot. The best conversations start right here.</p></div></article>
+    <article class="slot"><span class="num">23</span><div class="txt"><span class="mono" data-en="04 / Night · 23:00" data-bn="০৪ / রাত · ২৩:০০">04 / Night · 23:00</span><h3 class="wide"><span data-en="Adda" data-bn="রাতের">Adda</span><em data-en="after dark" data-bn="আড্ডা">after dark</em></h3><p data-en="The lights go low, the music goes a little louder. The day ends where it started." data-bn="আলো কমে আসে, গান একটু জোরে বাজে। দিন শেষ হয় যেখানে শুরু হয়েছিল।">The lights go low, the music goes a little louder. The day ends where it started.</p></div></article>
+  </div>
+  <div class="day-bar mono"><div class="rail"></div><div class="fill" id="dayFill"></div><ol><li>08h</li><li>13h</li><li>18h</li><li>23h</li></ol></div>
+</section>
+
+<section class="sig" id="signature">
+  <div class="wrap sig-sub">
+    <div><div class="mono" style="color:var(--muted);margin-bottom:18px" data-en="(03) Signatures" data-bn="(০৩) সিগনেচার">(03) Signatures</div><h2 class="wide"><span data-en="House" data-bn="হাউস">House</span> <em data-en="favourites" data-bn="ফেভারিট">favourites</em></h2></div>
+    <p data-en="The drinks people come back for. Tap any one to order it on WhatsApp." data-bn="যে ড্রিংকের জন্য মানুষ বারবার ফিরে আসে। যেকোনোটায় ট্যাপ করে হোয়াটসঅ্যাপে অর্ডার করুন।">The drinks people come back for. Tap any one to order it on WhatsApp.</p>
+  </div>
+  <div class="strip"><div class="strip-row" id="stripA"></div><div class="strip-row rev" id="stripB"></div></div>
+</section>
+
+<section class="menu wrap" id="menu">
+  <div class="sec-lab mono"><span>(04)</span><span data-en="Menu" data-bn="মেনু">Menu</span></div>
+  <div class="menu-grid">
+    <div>
+      <h2 class="wide" id="menuH"><span class="ln"><span data-en="What's your" data-bn="আজ কী">What's your</span></span><span class="ln"><span><em data-en="drink" data-bn="খাবেন">drink</em> <span data-en="today?" data-bn="?">today?</span></span></span></h2>
+      <div class="tabs mono" role="tablist" id="tabs"></div>
+      <ul class="items" id="items"></ul>
+    </div>
+    <aside class="menu-side">
+      <svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text font-family="JetBrains Mono,monospace" font-size="13" letter-spacing="4" fill="currentColor"><textPath href="#circ">FRESHLY BREWED • EVERY MORNING • ADDA • DHANMONDI •</textPath></text><path d="M100 88l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#c98a55"/></svg>
+      <p class="side-note" data-en="Ask for oat milk, sugar-free and our seasonal specials. Prices include VAT." data-bn="ওট মিল্ক, চিনি ছাড়া আর সিজনাল স্পেশালের কথা জিজ্ঞেস করুন। দামে ভ্যাট যুক্ত।">Ask for oat milk, sugar-free and our seasonal specials. Prices include VAT.</p>
+      <a class="order" target="_blank" rel="noopener" id="orderBtn" data-en="Order on WhatsApp ↗" data-bn="হোয়াটসঅ্যাপে অর্ডার ↗">Order on WhatsApp ↗</a>
+      <a class="order" href="#visit" data-en="Book a table" data-bn="টেবিল বুক করুন">Book a table</a>
+    </aside>
+  </div>
+</section>
+
+<section class="comm wrap">
+  <div class="mono" style="color:var(--muted)" data-en="(05) — Community" data-bn="(০৫) — কমিউনিটি">(05) — Community</div>
+  <h2 class="wide" id="commH" data-en="Everyone *knows* everyone." data-bn="এখানে *সবাই* সবাইকে চেনে।"></h2>
+  <p data-en="Whether you drop in for five minutes or stay till closing, there's always room at your table." data-bn="পাঁচ মিনিটের জন্য আসুন বা বন্ধ হওয়া পর্যন্ত থাকুন, আপনার টেবিলে সবসময় জায়গা আছে।">Whether you drop in for five minutes or stay till closing, there's always room at your table.</p>
+  <div class="faces mono"><span data-en="Students" data-bn="স্টুডেন্ট">Students</span><span data-en="Freelancers" data-bn="ফ্রিল্যান্সার">Freelancers</span><span data-en="First dates" data-bn="প্রথম ডেট">First dates</span><span data-en="Book clubs" data-bn="বুক ক্লাব">Book clubs</span><span data-en="Old friends" data-bn="পুরোনো বন্ধু">Old friends</span></div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="sec-lab mono"><span>(06)</span><span data-en="Visit" data-bn="আসুন">Visit</span></div>
+    <h2 class="wide"><span data-en="Come for" data-bn="চলে আসুন">Come for</span><br><em data-en="a cup." data-bn="এক কাপ চায়ে।">a cup.</em></h2>
+    <div class="v-grid">
+      <div><div class="mono" data-en="Address" data-bn="ঠিকানা">Address</div><p data-en="House 00, Road 00<br>Dhanmondi, Dhaka<br><small>(sample address)</small>" data-bn="বাড়ি ০০, রোড ০০<br>ধানমন্ডি, ঢাকা<br><small>(নমুনা ঠিকানা)</small>">House 00, Road 00<br>Dhanmondi, Dhaka<br><small>(sample address)</small></p></div>
+      <div><div class="mono" data-en="Hours" data-bn="সময়">Hours</div><p data-en="Every day<br>8:00 am – 12:00 am<br>Friday from 3:00 pm" data-bn="প্রতিদিন<br>সকাল ৮টা – রাত ১২টা<br>শুক্রবার বিকেল ৩টা থেকে">Every day<br>8:00 am – 12:00 am<br>Friday from 3:00 pm</p></div>
+      <div><div class="mono" data-en="Book a table" data-bn="টেবিল বুকিং">Book a table</div><p data-en="Birthdays, meetups and small events. Message us and we'll hold your table." data-bn="জন্মদিন, মিটআপ আর ছোট ইভেন্ট। মেসেজ দিন, আমরা টেবিল রেখে দেব।">Birthdays, meetups and small events. Message us and we'll hold your table.</p></div>
+    </div>
+    <div class="v-ctas"><a class="order" id="bookBtn" target="_blank" rel="noopener" data-en="Reserve on WhatsApp ↗" data-bn="হোয়াটসঅ্যাপে রিজার্ভ ↗">Reserve on WhatsApp ↗</a><a class="order" href="https://www.google.com/maps/search/?api=1&query=Dhanmondi+Dhaka" target="_blank" rel="noopener" data-en="Directions ↗" data-bn="দিকনির্দেশনা ↗">Directions ↗</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row mono"><span data-en="See you at Adda." data-bn="আড্ডায় দেখা হবে।">See you at Adda.</span><span>Instagram ↗ · Facebook ↗</span><a href="#top" data-en="Back to top ↑" data-bn="উপরে যান ↑">Back to top ↑</a></div>
+  <div class="big">ADDA</div>
+</footer>
+<div class="demo-note">DEMO — "Adda" is a fictional café made to show the template. Built by <a href="/readysite/">AR Solution ReadySite</a>. Want this for your café? Starting ৳15,000.</div>
+<a class="wa-fab hide" id="waFab" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.5 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.5z"/></svg></a>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script>
+(()=>{
+const WA='https://wa.me/8801763636997?text=';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lang='en';
+const bnDigits=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const num=n=>lang==='bn'?bnDigits(n):n;
+const t=(en,bn)=>lang==='bn'?bn:en;
+
+/* data */
+const marquee=[['Dudh cha','দুধ চা'],['*cold brew*','*কোল্ড ব্রু*'],['Latte','লাতে'],['*mango lassi*','*ম্যাঙ্গো লাচ্ছি*'],['Espresso','এসপ্রেসো'],['*lemon mint*','*লেমন মিন্ট*'],['Singara','সিঙ্গারা']];
+const sig=[
+ {en:'Malai cha',bn:'মালাই চা',p:90,bg:'#a9482a',liq:'#d9a066'},
+ {en:'Iced Spanish latte',bn:'আইসড স্প্যানিশ লাতে',p:320,bg:'#1f4f8f',liq:'#c99a6b',cold:1},
+ {en:'Mango lassi',bn:'ম্যাঙ্গো লাচ্ছি',p:220,bg:'#d68a12',liq:'#ffc94a',cold:1},
+ {en:'Hazelnut latte',bn:'হ্যাজেলনাট লাতে',p:290,bg:'#6b3d8c',liq:'#b98457'},
+ {en:'Lemon mint cooler',bn:'লেমন মিন্ট কুলার',p:180,bg:'#2f7a4b',liq:'#c7e870',cold:1},
+ {en:'Masala cha',bn:'মশলা চা',p:110,bg:'#8c1d40',liq:'#c27b45'},
+ {en:'Cold brew tonic',bn:'কোল্ড ব্রু টনিক',p:340,bg:'#0f6b73',liq:'#5a3420',cold:1},
+ {en:'Hot chocolate',bn:'হট চকলেট',p:260,bg:'#5a2f1d',liq:'#7a4126'}];
+const menu=[
+ {en:'Hot',bn:'গরম',items:[['Dudh cha','দুধ চা','Strong, sweet, classic','কড়া, মিষ্টি, ক্লাসিক',50],['Malai cha','মালাই চা','With a thick layer of malai','ঘন মালাইয়ের সাথে',90],['Espresso','এসপ্রেসো','Short, strong, exact','ছোট, কড়া, নিখুঁত',180],['Cappuccino','ক্যাপুচিনো','Silky foam, bold taste','মসৃণ ফোম, কড়া স্বাদ',260],['Flat white','ফ্ল্যাট হোয়াইট','Double shot, thin foam','ডাবল শট, পাতলা ফোম',280]]},
+ {en:'Cold',bn:'ঠান্ডা',items:[['Iced latte','আইসড লাতে','Espresso over ice and milk','বরফ আর দুধে এসপ্রেসো',280],['Cold brew','কোল্ড ব্রু','Steeped for 18 hours','১৮ ঘণ্টা ধরে তৈরি',300],['Mango lassi','ম্যাঙ্গো লাচ্ছি','Rajshahi mango, thick yoghurt','রাজশাহীর আম, ঘন দই',220],['Lemon mint cooler','লেমন মিন্ট কুলার','Fresh lemon, mint, soda','তাজা লেবু, পুদিনা, সোডা',180]]},
+ {en:'Bites',bn:'খাবার',items:[['Singara (2 pcs)','সিঙ্গারা (২ পিস)','Hot, every evening from 5','গরম, প্রতিদিন বিকেল ৫টা থেকে',60],['Chicken club sandwich','চিকেন ক্লাব স্যান্ডউইচ','Toasted, with fries','টোস্টেড, ফ্রাইসসহ',380],['Butter croissant','বাটার ক্রোয়াসাঁ','Baked every morning','প্রতিদিন সকালে বেক করা',220],['Brownie','ব্রাউনি','Warm, with a scoop of ice cream','গরম, এক স্কুপ আইসক্রিমসহ',240]]}];
+let tab=0;
+
+const fmt=s=>s.replace(/\*(.+?)\*/g,'<em>$1</em>');
+function render(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-en]').forEach(el=>{const v=el.dataset[lang];if(el.id==='mf'||el.id==='commH')return;el.innerHTML=v});
+  document.getElementById('lang').textContent=lang==='en'?'বাংলা':'English';
+  // manifest words
+  const mf=document.getElementById('mf');mf.innerHTML=fmt(mf.dataset[lang]).split(/(<em>.*?<\/em>|\s+)/).filter(s=>s&&s.trim()).map(w=>'<span class="w">'+w+'</span>').join('');
+  const ch=document.getElementById('commH');ch.innerHTML=fmt(ch.dataset[lang]).split(/(<em>.*?<\/em>|\s+)/).filter(s=>s&&s.trim()).map(w=>w.startsWith('<em>')?'<em>'+[...w.slice(4,-5)].map(c=>'<span class="l">'+c+'</span>').join('')+'</em>':[...w].map(c=>'<span class="l">'+c+'</span>').join('')).join(' ');
+  // marquee
+  const mq=marquee.map(m=>fmt(m[lang==='en'?0:1])+'<span class="st">✦</span>').join('');
+  document.getElementById('mqRow').innerHTML=mq;document.getElementById('mqRow2').innerHTML=mq;
+  // strip
+  const card=d=>'<a class="card'+(d.cold?' cold':'')+'" style="background:'+d.bg+';--liq:'+d.liq+'" target="_blank" rel="noopener" href="'+WA+encodeURIComponent('Hi Adda, I want to order: '+d.en)+'"><span class="mono">'+t(d.cold?'Cold':'Hot',d.cold?'ঠান্ডা':'গরম')+' ✦ Adda</span><span class="cup"><b></b><i></i><s></s><u></u><u></u></span><div class="pr"><h4>'+d[lang]+'</h4><span>৳'+num(d.p)+'</span></div></a>';
+  const half=sig.slice(0,4),rest=sig.slice(4);
+  const a=sig.map(card).join(''),b=[...rest,...half].map(card).join('');
+  document.getElementById('stripA').innerHTML=a+a;document.getElementById('stripB').innerHTML=b+b;
+  renderMenu();
+  document.getElementById('orderBtn').href=WA+encodeURIComponent(t('Hi Adda, I want to place an order:','হাই আড্ডা, আমি অর্ডার করতে চাই:'));
+  document.getElementById('bookBtn').href=WA+encodeURIComponent(t('Hi Adda, I want to book a table for __ people on __ at __.','হাই আড্ডা, আমি __ তারিখে __ টায় __ জনের জন্য টেবিল বুক করতে চাই।'));
+  document.getElementById('waFab').href=WA+encodeURIComponent(t('Hi Adda!','হাই আড্ডা!'));
+  if(window.ScrollTrigger)ScrollTrigger.refresh();
+}
+function renderMenu(){
+  document.getElementById('tabs').innerHTML=menu.map((m,i)=>'<button class="tab mono'+(i===tab?' on':'')+'" role="tab" aria-selected="'+(i===tab)+'" data-i="'+i+'">'+m[lang]+'<sup>'+num(String(m.items.length).padStart(2,'0'))+'</sup></button>').join('');
+  const L=lang==='en'?0:1;
+  document.getElementById('items').innerHTML=menu[tab].items.map(it=>'<li class="item"><h5>'+it[L]+'</h5><span class="d">'+it[2+L]+'</span><span class="p">৳'+num(it[4])+'</span></li>').join('');
+  if(window.gsap&&!reduce)gsap.from('#items .item',{y:24,opacity:0,duration:.6,stagger:.06,ease:'power3.out'});
+}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=+b.dataset.i;renderMenu()});
+document.getElementById('lang').addEventListener('click',()=>{lang=lang==='en'?'bn':'en';render();setupWords()});
+
+/* clock */
+function tick(){const s=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Dhaka',hour:'2-digit',minute:'2-digit'});document.getElementById('clock').textContent=num(s)}
+tick();setInterval(tick,15000);
+
+render();
+
+/* motion */
+let wordST=[];
+function setupWords(){
+  wordST.forEach(s=>s.kill());wordST=[];
+  if(reduce||!window.gsap)return;
+  const words=document.querySelectorAll('#mf .w');
+  wordST.push(gsap.to(words,{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#mf',start:'top 80%',end:'bottom 45%',scrub:true}}).scrollTrigger);
+  wordST.push(gsap.from('#commH .l',{yPercent:110,opacity:0,rotate:8,stagger:.025,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'#commH',start:'top 80%'}}).scrollTrigger);
+}
+if(!window.gsap){document.getElementById('loader').remove();document.body.classList.remove('is-loading');return}
+gsap.registerPlugin(ScrollTrigger);
+let lenis;
+if(!reduce&&window.Lenis){lenis=new Lenis({duration:1.15,smoothWheel:true,anchors:{offset:0}});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(tm=>lenis.raf(tm*1000));gsap.ticker.lagSmoothing(0);lenis.stop()}
+
+// loader
+const ld={v:0};
+const loadTl=gsap.timeline({onComplete:()=>{document.body.classList.remove('is-loading');lenis&&lenis.start()}});
+loadTl.to(ld,{v:100,duration:reduce?.2:2.1,ease:'power2.inOut',onUpdate:()=>{document.getElementById('ldNum').innerHTML=num(String(Math.round(ld.v)).padStart(3,'0'))+'<sup>%</sup>';document.getElementById('ldFill').style.clipPath='inset('+(100-ld.v)+'% 0 0 0)'}})
+ .to('#loader',{yPercent:-100,duration:.9,ease:'power4.inOut'},'+=.15')
+ .from('.hero-mark .ch',{yPercent:100,opacity:0,stagger:.08,duration:1.1,ease:'expo.out'},'-=.45')
+ .from('.hero-meta,.hero-foot',{opacity:0,y:20,duration:.8,stagger:.1},'-=.8')
+ .set('#loader',{display:'none'});
+
+// whatsapp button after hero
+ScrollTrigger.create({start:()=>innerHeight*.6,end:'max',onToggle:s=>document.getElementById('waFab').classList.toggle('hide',!s.isActive)});
+// hero parallax
+gsap.to('.hero-mark',{yPercent:30,scale:.9,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+setupWords();
+
+// marquee velocity skew
+gsap.to('.mq-row',{xPercent:-8,ease:'none',scrollTrigger:{trigger:'.mq',start:'top bottom',end:'bottom top',scrub:true}});
+
+// day in dhanmondi
+const colors=[['#3b2a20','#efe2cf'],['#efe2cf','#1d1613'],['#a9482a','#fff3e6'],['#151826','#efe2cf']];
+if(!reduce){
+  const day=document.getElementById('day');
+  gsap.set(day,{backgroundColor:colors[0][0],color:colors[0][1]});
+  const tl=gsap.timeline({scrollTrigger:{trigger:day,pin:true,scrub:1,end:()=>'+='+innerWidth*3.2,invalidateOnRefresh:true,snap:{snapTo:[0,1/3,2/3,1],duration:{min:.25,max:.7},delay:.1,ease:'power2.inOut'}}});
+  tl.to('#dayTrack',{x:()=>-innerWidth*3,ease:'none',duration:3},0)
+    .to('#dayFill',{scaleX:1,ease:'none',duration:3},0);
+  for(let i=1;i<4;i++)tl.to(day,{backgroundColor:colors[i][0],color:colors[i][1],duration:.22,ease:'none'},i-.61);
+  gsap.utils.toArray('.slot').forEach((s,i)=>{
+    tl.fromTo(s.querySelector('.num'),{xPercent:30},{xPercent:-30,ease:'none',duration:1.4},Math.max(0,i-.7));
+  });
+}else{document.getElementById('dayTrack').style.cssText='flex-direction:column;width:100%;height:auto';document.getElementById('day').style.height='auto'}
+
+// menu heading
+gsap.from('#menuH .ln > span',{yPercent:110,duration:1,stagger:.12,ease:'expo.out',scrollTrigger:{trigger:'#menuH',start:'top 80%'}});
+gsap.from('.visit h2',{y:60,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.visit',start:'top 75%'}});
+gsap.from('.foot .big',{yPercent:60,ease:'none',scrollTrigger:{trigger:'.foot',start:'top bottom',end:'bottom bottom',scrub:true}});
+
+// smooth anchors
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length<2&&id!=='#top')return;e.preventDefault();lenis?lenis.scrollTo(id==='#top'?0:id):document.querySelector(id==='#top'?'body':id).scrollIntoView({behavior:'smooth'})}));
+})();
+</script>
+</body>
+</html>
