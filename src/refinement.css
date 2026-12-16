@@ -759,7 +759,7 @@ section,.architecture-band,.closing-section,.process-section,.partner-section,.t
 .rs{padding-top:clamp(110px,12vw,170px)}
 .rs-shot img{height:auto}
 .rs-templates{grid-template-columns:repeat(5,1fr)}
-.rs-templates>div:first-child{grid-column:1/-1}
+.rs-templates>div:nth-child(-n+2){grid-column:1/-1}
 .rs-tpl.is-live{display:grid;grid-template-columns:1.35fr 1fr}
 .rs-tpl.is-live .rs-shot{border-bottom:0;border-right:1px solid #203759}
 .rs-tpl.is-live .rs-shot img{aspect-ratio:16/10;object-fit:cover}

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Meridian Developments — Homes in Gulshan, Banani & Bashundhara | Demo by AR Solution</title>
+<meta name="description" content="Real estate website demo by AR Solution with cinematic scroll storytelling, project gallery, site-visit booking and landowner enquiries. Renders by CCUBE ArchViz."/>
+<meta name="robots" content="noindex,follow"/>
+<meta name="theme-color" content="#0b0d10"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;800&display=swap"/>
+<style>
+:root{--ink:#0b0d10;--ink2:#14181d;--ivory:#f3efe7;--sand:#e7dfd1;--bronze:#b08657;--bronze2:#d1aa78;--mute:#8d939b;--line:#ffffff1f}
+*{box-sizing:border-box;margin:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--ink);color:var(--ivory);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,90%);margin:auto}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--bronze2)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:99px;font-weight:600;font-size:14px;letter-spacing:.02em;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:background .3s,color .3s,transform .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn-light{background:var(--ivory);color:var(--ink)}
+.btn-light:hover{background:#fff}
+.btn-line{border-color:#ffffff55;color:var(--ivory);background:transparent}
+.btn-line:hover{background:#ffffff14}
+.btn-bronze{background:var(--bronze);color:#fff}
+.btn-bronze:hover{background:var(--bronze2)}
+/* demo ribbon */
+.demo{position:relative;z-index:60;background:#1a1d22;color:#aab0b8;font-size:12.5px;text-align:center;padding:8px 14px}
+.demo a{color:var(--bronze2);font-weight:600}
+/* nav */
+nav{position:fixed;top:34px;left:0;right:0;z-index:50;transition:top .4s,background .4s}
+nav.scrolled{top:0;background:#0b0d10cc;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font-family:Inter,sans-serif;font-weight:800;letter-spacing:.28em;font-size:15px}
+.logo small{display:block;font-weight:500;letter-spacing:.34em;font-size:8.5px;color:var(--mute);margin-top:2px}
+.links{display:flex;gap:32px;font-size:14px;color:#d6d9dd}
+.links a:hover{color:#fff}
+/* ---------- 1. Pinned brand reveal ---------- */
+.reveal{position:relative;height:100vh;overflow:hidden;background:linear-gradient(180deg,#9fb8d3 0%,#d9c7b0 55%,#0b0d10 100%)}
+.reveal .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform,opacity}
+.reveal .shade{position:absolute;inset:0;background:linear-gradient(180deg,#0b0d10cc 0%,#0b0d1033 30%,#0b0d1022 60%,#0b0d10aa 100%)}
+.reveal .intro{position:absolute;left:0;right:0;top:24vh;z-index:3;text-align:center}
+.reveal .intro h1{font-size:clamp(52px,8.4vw,132px);line-height:.95;text-shadow:0 10px 60px #0006}
+.reveal .intro p{margin:22px auto 30px;max-width:520px;color:#ebe6dc;font-size:17px}
+.reveal .intro .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.reveal svg{position:absolute;z-index:2;left:50%;top:50%;width:min(90vw,1400px);transform:translate(-50%,-50%);overflow:visible}
+.reveal svg text{font-family:Inter,sans-serif;font-weight:800;font-size:250px;letter-spacing:-6px}
+.reveal .outline{stroke-dasharray:2000;stroke-dashoffset:2000}
+.reveal .fill{opacity:0}
+.reveal .tag{position:absolute;z-index:3;left:0;right:0;top:calc(50% + min(9vw,140px));text-align:center;opacity:0}
+.reveal .mist{position:absolute;left:0;right:0;bottom:0;height:70%;z-index:4;background:linear-gradient(180deg,transparent,#0b0d10 80%);opacity:0;pointer-events:none}
+.reveal .cue{position:absolute;bottom:4vh;left:0;right:0;z-index:3;text-align:center;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#ffffffaa}
+/* ---------- 2. Word reveal statement ---------- */
+.statement{padding:150px 0 130px}
+.statement .wrap{display:grid;grid-template-columns:220px 1fr;gap:40px}
+.statement p.big{font-size:clamp(30px,3.6vw,54px);line-height:1.18;letter-spacing:-.02em;font-weight:500}
+.statement .w{color:#3a4048;transition:color .2s}
+/* ---------- 3. Horizontal projects ---------- */
+.hz{position:relative;height:100vh;overflow:hidden;background:var(--ink2)}
+.hz-head{position:absolute;top:13vh;left:5vw;right:5vw;display:flex;justify-content:space-between;align-items:flex-end;z-index:2}
+.hz-head h2{font-size:clamp(40px,5vw,76px);line-height:1}
+.hz-head p{max-width:340px;color:var(--mute);font-size:15px}
+.track{position:absolute;left:0;top:34vh;display:flex;gap:28px;padding:0 5vw;will-change:transform}
+.proj{flex:none;width:min(560px,78vw);color:var(--ivory)}
+.proj .im{position:relative;aspect-ratio:16/11;border-radius:6px;overflow:hidden}
+.proj img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.proj:hover img{transform:scale(1.14)}
+.proj .pill{position:absolute;top:16px;left:16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:99px;background:#0b0d10b3;backdrop-filter:blur(8px)}
+.proj .meta{display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px;gap:20px}
+.proj h3{font-size:34px;line-height:1}
+.proj small{color:var(--mute);font-size:14px;display:block;margin-top:6px}
+.proj .visit{font-size:13px;border-bottom:1px solid var(--bronze);padding-bottom:2px;white-space:nowrap}
+.hz-progress{position:absolute;left:5vw;right:5vw;bottom:8vh;height:1px;background:var(--line)}
+.hz-progress i{display:block;height:100%;width:0;background:var(--bronze2)}
+/* ---------- 4. Stacking cards ---------- */
+.stack{padding:150px 0 60px;background:var(--ivory);color:var(--ink)}
+.stack .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:70px;flex-wrap:wrap}
+.stack .head h2{font-size:clamp(40px,5vw,76px);line-height:1}
+.stack .head p{max-width:380px;color:#5b6067}
+.cards{position:relative}
+.card{position:sticky;display:grid;grid-template-columns:1fr 1fr;min-height:62vh;margin-bottom:40px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 80px #0b0d1022;transform-origin:50% 0}
+.card .tx{padding:clamp(30px,4vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.card .num{font-size:13px;letter-spacing:.2em;color:var(--bronze)}
+.card h3{font-size:clamp(34px,3.6vw,58px);line-height:1.02;margin:16px 0 18px}
+.card p{color:#4e535a;max-width:440px}
+.card ul{list-style:none;padding:0;display:grid;gap:10px;font-size:14px;color:#33373c}
+.card li{display:flex;gap:10px}.card li:before{content:'—';color:var(--bronze)}
+.card .im{position:relative;overflow:hidden}
+.card .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* ---------- 5. Interior zoom ---------- */
+.zoom{position:relative;height:100vh;overflow:hidden;background:var(--ivory);color:var(--ink)}
+.zoom .frame{position:absolute;left:50%;top:50%;width:26vw;height:42vh;transform:translate(-50%,-50%);overflow:hidden;border-radius:10px;will-change:width,height,border-radius}
+.zoom .frame img{width:100%;height:100%;object-fit:cover}
+.zoom .z-tx{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 5vw;pointer-events:none}
+.zoom .z-tx h2{font-size:clamp(36px,4.2vw,72px);line-height:.98;max-width:30vw}
+.zoom .z-tx p{max-width:22vw;color:#4e535a;font-size:15px}
+.zoom .over{position:absolute;left:5vw;bottom:9vh;z-index:2;color:#fff;opacity:0;max-width:560px}
+.zoom .over h3{font-size:clamp(34px,4vw,62px);line-height:1;text-shadow:0 10px 40px #0008}
+.zoom .over p{margin-top:14px;color:#f1ece4}
+/* ---------- 6. Landowners + enquiry ---------- */
+.split{padding:150px 0;background:var(--ink)}
+.split .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.split h2{font-size:clamp(40px,4.6vw,70px);line-height:1;margin:14px 0 20px}
+.split p.lead{color:#b9bcc1;max-width:500px}
+.jv{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.jv div{background:var(--ink);padding:22px}
+.jv b{display:block;font-size:15px;margin-bottom:4px}.jv span{font-size:13px;color:var(--mute)}
+form{background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+.tabsw{grid-column:1/-1;display:flex;gap:6px;background:#0b0d10;border-radius:99px;padding:5px;margin-bottom:6px}
+.tabsw button{flex:1;padding:11px;border-radius:99px;border:0;background:none;color:var(--mute);font:inherit;font-size:14px;cursor:pointer}
+.tabsw button.on{background:var(--ivory);color:var(--ink);font-weight:600}
+label{display:grid;gap:7px;font-size:12px;letter-spacing:.06em;color:var(--mute)}
+label.full{grid-column:1/-1}
+input,select,textarea{background:#0b0d10;border:1px solid #2a2f36;border-radius:10px;padding:14px;color:var(--ivory);font:inherit;font-size:15px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--bronze);outline-offset:1px}
+form .btn{grid-column:1/-1;justify-content:center;margin-top:6px}
+.landonly{display:none}form.land .landonly{display:grid}form.land .buyonly{display:none}
+/* footer */
+footer{padding:70px 0 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.made{margin-top:40px;text-align:center;font-size:12.5px;color:#6b7179}
+.made a{color:var(--bronze2)}
+.wa{position:fixed;right:20px;bottom:20px;z-index:70;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 40px #25d36650}
+@media(max-width:900px){.links{display:none}.statement .wrap{grid-template-columns:1fr}.card{grid-template-columns:1fr;min-height:auto}.card .im{height:42vh}.split .wrap{grid-template-columns:1fr}.zoom .z-tx{flex-direction:column;justify-content:center;gap:52vh;text-align:center}.zoom .z-tx h2,.zoom .z-tx p{max-width:none}.zoom .frame{width:70vw;height:36vh}.hz-head{flex-direction:column;align-items:flex-start;gap:14px}.track{top:40vh}}
+@media(max-width:600px){form{grid-template-columns:1fr;padding:26px}.jv{grid-template-columns:1fr}.proj h3{font-size:28px}.reveal .intro{top:20vh}}
+@media(prefers-reduced-motion:reduce){.reveal .outline{display:none}.reveal .fill,.reveal .tag{opacity:1}.reveal .photo{opacity:.25}.statement .w{color:inherit}}
+</style>
+</head>
+<body>
+<div class="demo">Demo website by AR Solution · Meridian Developments is fictional · <a href="/readysite/">Get a site like this →</a></div>
+
+<nav id="nav"><div class="wrap">
+ <a class="logo" href="#top">MERIDIAN<small>DEVELOPMENTS</small></a>
+ <div class="links"><a href="#projects">Projects</a><a href="#standard">Our standard</a><a href="#interiors">Interiors</a><a href="#landowners">Landowners</a><a href="#contact">Contact</a></div>
+ <a class="btn btn-light" href="#contact">Book a site visit</a>
+</div></nav>
+
+<!-- 1. Pinned brand reveal -->
+<section class="reveal" id="top">
+ <img class="photo" src="img/picc-waterfront.webp" alt="Waterfront residential pavilions at dusk"/>
+ <div class="shade"></div>
+ <div class="intro">
+  <span class="eyebrow">Gulshan · Banani · Bashundhara</span>
+  <h1 class="serif">Live above<br/>the ordinary.</h1>
+  <p>Residences designed around light, water and green, in the addresses Dhaka wants most.</p>
+  <div class="row"><a class="btn btn-light" href="#projects">Explore projects</a><a class="btn btn-line" href="#contact">Book a site visit</a></div>
+ </div>
+ <svg viewBox="0 0 1600 420" aria-hidden="true">
+  <defs>
+   <pattern id="pimg" patternUnits="userSpaceOnUse" width="1600" height="420"><image href="img/picc-waterfront.webp" x="0" y="-300" width="1600" height="1000" preserveAspectRatio="xMidYMid slice"/></pattern>
+  </defs>
+  <text class="fill" x="800" y="300" text-anchor="middle" fill="url(#pimg)">MERIDIAN</text>
+  <text class="outline" x="800" y="300" text-anchor="middle" fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke">MERIDIAN</text>
+ </svg>
+ <p class="tag eyebrow">Developments · Dhaka · Est. 2004</p>
+ <div class="mist"></div>
+ <div class="cue">Scroll</div>
+</section>
+
+<!-- 2. Word-by-word statement -->
+<section class="statement"><div class="wrap">
+ <span class="eyebrow">Why Meridian</span>
+ <p class="big" id="words">A home is the biggest decision most families make. We build for the next fifty years, not the next brochure: honest materials, real light in every room, and handover on the date we promise.</p>
+</div></section>
+
+<!-- 3. Horizontal projects -->
+<section class="hz" id="projects">
+ <div class="hz-head"><div><span class="eyebrow">Projects</span><h2 class="serif">Addresses worth<br/>coming home to.</h2></div><p>Ongoing and upcoming projects across Dhaka’s most connected neighbourhoods.</p></div>
+ <div class="track" id="track">
+  <article class="proj"><div class="im"><img src="img/picc-waterfront.webp" alt="Meridian Lakeview render"/><span class="pill">Ongoing</span></div><div class="meta"><div><h3 class="serif">Meridian Lakeview</h3><small>Gulshan 2 · 3 & 4 bed · 2,650–3,400 sft</small></div><a class="visit wa-link" data-msg="Site visit request: Meridian Lakeview" href="#">Book a visit</a></div></article>
+  <article class="proj"><div class="im"><img src="img/courtyard-lounge.webp" alt="Meridian Courtyard render"/><span class="pill">Handover 2027</span></div><div class="meta"><div><h3 class="serif">Meridian Courtyard</h3><small>Banani · 3 bed · 2,200 sft</small></div><a class="visit wa-link" data-msg="Site visit request: Meridian Courtyard" href="#">Book a visit</a></div></article>
+  <article class="proj"><div class="im"><img src="img/andarkilla-night.webp" alt="Meridian Arcade render"/><span class="pill">Upcoming</span></div><div class="meta"><div><h3 class="serif">Meridian Arcade</h3><small>Dhanmondi · Commercial · 1,200–6,000 sft</small></div><a class="visit wa-link" data-msg="Enquiry: Meridian Arcade" href="#">Enquire</a></div></article>
+  <article class="proj"><div class="im"><img src="img/campus-exterior.webp" alt="Meridian Green render"/><span class="pill">Ongoing</span></div><div class="meta"><div><h3 class="serif">Meridian Green</h3><small>Bashundhara R/A · 4 bed duplex · 4,100 sft</small></div><a class="visit wa-link" data-msg="Site visit request: Meridian Green" href="#">Book a visit</a></div></article>
+  <article class="proj"><div class="im"><img src="img/living-room.webp" alt="Meridian Terraces interior render"/><span class="pill">Upcoming</span></div><div class="meta"><div><h3 class="serif">Meridian Terraces</h3><small>Baridhara · 4 bed · 3,800 sft</small></div><a class="visit wa-link" data-msg="Enquiry: Meridian Terraces" href="#">Enquire</a></div></article>
+ </div>
+ <div class="hz-progress"><i id="hzbar"></i></div>
+</section>
+
+<!-- 4. Stacking cards -->
+<section class="stack" id="standard"><div class="wrap">
+ <div class="head"><div><span class="eyebrow" style="color:var(--bronze)">The Meridian standard</span><h2 class="serif">Four promises,<br/>kept in writing.</h2></div><p>What every Meridian buyer gets, from the first site visit to years after handover.</p></div>
+ <div class="cards">
+  <article class="card" style="top:110px"><div class="tx"><div><span class="num">01</span><h3 class="serif">Approvals first, then sales.</h3><p>Every project is fully approved before a single unit is sold, with documents you can check.</p></div><ul><li>Approved plans on file</li><li>Clear land title</li><li>Copies on request</li></ul></div><div class="im"><img src="img/campus-exterior.webp" alt="" loading="lazy"/></div></article>
+  <article class="card" style="top:140px"><div class="tx"><div><span class="num">02</span><h3 class="serif">Handover on the date we sign.</h3><p>A fixed handover date in your agreement, with monthly progress photos sent to you.</p></div><ul><li>Monthly site updates</li><li>Fixed date in contract</li><li>Owner site visits anytime</li></ul></div><div class="im"><img src="img/courtyard-lounge.webp" alt="" loading="lazy"/></div></article>
+  <article class="card" style="top:170px"><div class="tx"><div><span class="num">03</span><h3 class="serif">Built for light and air.</h3><p>Cross-ventilation, deep balconies and green courts designed into every floor plan.</p></div><ul><li>Two-side open units</li><li>Rooftop garden</li><li>Natural light study per unit</li></ul></div><div class="im"><img src="img/dining-stair.webp" alt="" loading="lazy"/></div></article>
+  <article class="card" style="top:200px"><div class="tx"><div><span class="num">04</span><h3 class="serif">Here after the keys.</h3><p>A dedicated after-sales team and two years of maintenance support after handover.</p></div><ul><li>Two-year support</li><li>Owner association setup</li><li>24/7 facility contact</li></ul></div><div class="im"><img src="img/living-room.webp" alt="" loading="lazy"/></div></article>
+ </div>
+</div></section>
+
+<!-- 5. Interior zoom -->
+<section class="zoom" id="interiors">
+ <div class="z-tx"><h2 class="serif">Finished before you move in.</h2><p>Every unit is handed over with fittings, flooring and kitchens chosen by our interior team.</p></div>
+ <div class="frame" id="zframe"><img src="img/bedroom.webp" alt="Master bedroom interior render" loading="lazy"/></div>
+ <div class="over" id="zover"><span class="eyebrow">Interiors</span><h3 class="serif">Calm rooms, made to last.</h3><p>See full interiors on your site visit, or ask for the walkthrough video on WhatsApp.</p></div>
+</section>
+
+<!-- 6. Landowners + contact -->
+<section class="split" id="landowners"><div class="wrap">
+ <div>
+  <span class="eyebrow">Landowners & buyers</span>
+  <h2 class="serif" id="contact">Let’s talk about<br/>your next address.</h2>
+  <p class="lead">Book a site visit to any project, or tell us about your land. Our joint-venture team replies within one working day.</p>
+  <div class="jv"><div><b>Joint venture</b><span>Fair share, clear agreements</span></div><div><b>Free valuation</b><span>For plots of 5 katha and up</span></div><div><b>Site visits</b><span>Saturday to Thursday</span></div><div><b>Home loans</b><span>Partner banks on request</span></div></div>
+ </div>
+ <form id="f">
+  <div class="tabsw"><button type="button" class="on" data-m="buy">I want to buy</button><button type="button" data-m="land">I own land</button></div>
+  <label><span>Name</span><input name="name" required autocomplete="name"/></label>
+  <label><span>Phone</span><input name="phone" required inputmode="tel" autocomplete="tel"/></label>
+  <label class="buyonly full"><span>Project</span><select name="project"><option>Meridian Lakeview · Gulshan</option><option>Meridian Courtyard · Banani</option><option>Meridian Green · Bashundhara</option><option>Meridian Arcade · Dhanmondi</option><option>Meridian Terraces · Baridhara</option><option>Not sure yet</option></select></label>
+  <label class="buyonly"><span>Preferred visit day</span><input type="date" name="date"/></label>
+  <label class="buyonly"><span>Budget</span><select name="budget"><option>Under ৳2 crore</option><option selected>৳2–4 crore</option><option>৳4–7 crore</option><option>৳7 crore +</option></select></label>
+  <label class="landonly"><span>Land location</span><input name="land"/></label>
+  <label class="landonly"><span>Size (katha)</span><input name="katha" inputmode="decimal"/></label>
+  <label class="full"><span>Message (optional)</span><textarea name="note" rows="3"></textarea></label>
+  <button class="btn btn-bronze" type="submit">Send on WhatsApp</button>
+ </form>
+</div></section>
+
+<footer><div class="wrap">
+ <div><div class="logo">MERIDIAN<small>DEVELOPMENTS</small></div><p style="margin-top:14px">Head office: Gulshan Avenue, Dhaka (sample address)</p></div>
+ <div>Saturday – Thursday · 10am – 7pm<br/><a class="wa-link" data-msg="Hello Meridian" href="#">WhatsApp</a> · <a href="#" onclick="return false">Facebook</a> · <a href="#" onclick="return false">YouTube</a></div>
+</div>
+<p class="made">Meridian Developments is a fictional developer and all figures are samples. Website demo by <a href="/">AR Solution</a> · Renders by <a href="/visualization/">CCUBE ArchViz</a></p>
+</footer>
+<a class="wa wa-link" data-msg="Hello, I’m interested in a Meridian project." href="#" aria-label="WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" fill="#04140a" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.3.6 4.5 1.8 6.4L3 29l7-1.8c1.8 1 3.9 1.5 6 1.5 7.2 0 13-5.7 13-12.8C29 8.7 23.2 3 16 3Zm5.9 15.6c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.3 3.6 5.7 5 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg></a>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script>
+// Demo enquiries go to AR Solution's WhatsApp so prospects can try the flow.
+const WA='8801763636997';const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+document.querySelectorAll('.wa-link').forEach(a=>{a.href=wa(a.dataset.msg);a.target='_blank';a.rel='noopener'});
+const form=document.getElementById('f');let mode='buy';
+form.querySelectorAll('.tabsw button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;form.classList.toggle('land',mode==='land');form.querySelectorAll('.tabsw button').forEach(x=>x.classList.toggle('on',x===b))});
+form.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(form));const msg=mode==='buy'?`Site visit request — Meridian\nName: ${v.name}\nPhone: ${v.phone}\nProject: ${v.project}\nDate: ${v.date||'flexible'}\nBudget: ${v.budget}${v.note?'\nNote: '+v.note:''}`:`Landowner enquiry — Meridian\nName: ${v.name}\nPhone: ${v.phone}\nLand: ${v.land}\nSize: ${v.katha} katha${v.note?'\nNote: '+v.note:''}`;window.open(wa(msg),'_blank','noopener')};
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+// split statement into words
+const W=document.getElementById('words');W.innerHTML=W.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&window.gsap){
+ gsap.registerPlugin(ScrollTrigger);
+ const lenis=new Lenis({duration:1.15,smoothWheel:true,anchors:{offset:-80}});
+ lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+ const mm=gsap.matchMedia();
+
+ // 1. Brand reveal: photo holds, headline leaves, MERIDIAN draws, fills with the render, photo dissolves, mist rises.
+ gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.reveal',start:'top top',end:'+=230%',scrub:.9,pin:true,anticipatePin:1}})
+  .to('.reveal .intro',{autoAlpha:0,y:-80,duration:.16},0)
+  .to('.reveal .cue',{autoAlpha:0,duration:.06},0)
+  .fromTo('.reveal .photo',{scale:1.15},{scale:1,duration:.6},0)
+  .to('.reveal .shade',{opacity:.35,duration:.2},0.05)
+  .fromTo('.reveal .outline',{strokeDashoffset:2000},{strokeDashoffset:0,ease:'power1.inOut',duration:.36},0.12)
+  .fromTo('.reveal .fill',{opacity:0},{opacity:1,ease:'power1.inOut',duration:.2},0.42)
+  .to('.reveal .outline',{opacity:0,duration:.12},0.56)
+  .to('.reveal .photo',{opacity:0,ease:'power1.inOut',duration:.28},0.5)
+  .to('.reveal .shade',{opacity:0,duration:.28},0.5)
+  .fromTo('.reveal svg',{scale:.95},{scale:1.05,duration:.45},0.5)
+  .fromTo('.reveal .tag',{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:.14},0.62)
+  .fromTo('.reveal .mist',{opacity:0,yPercent:40},{opacity:1,yPercent:0,duration:.3},0.72);
+
+ // 2. Words light up one by one
+ const words=gsap.utils.toArray('#words .w');
+ gsap.to(words,{color:'#f3efe7',stagger:.05,ease:'none',scrollTrigger:{trigger:'#words',start:'top 75%',end:'bottom 45%',scrub:true}});
+
+ // 3. Horizontal project gallery
+ const track=document.getElementById('track');
+ const dist=()=>track.scrollWidth-innerWidth;
+ gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.hz',start:'top top',end:()=>'+='+dist(),scrub:.8,pin:true,anticipatePin:1,invalidateOnRefresh:true,onUpdate:s=>{document.getElementById('hzbar').style.width=(s.progress*100)+'%'}}});
+ gsap.utils.toArray('.proj img').forEach(img=>gsap.fromTo(img,{scale:1.2},{scale:1.04,ease:'none',scrollTrigger:{trigger:'.hz',start:'top top',end:()=>'+='+dist(),scrub:true}}));
+
+ // 4. Stacking cards: earlier cards shrink and dim as the next one lands
+ const cards=gsap.utils.toArray('.card');
+ cards.forEach((c,i)=>{if(i===cards.length-1)return;gsap.to(c,{scale:.92-(cards.length-i)*.01,filter:'brightness(.94)',ease:'none',scrollTrigger:{trigger:cards[i+1],start:'top bottom',end:'top '+(110+(i+1)*30)+'px',scrub:true}})});
+
+ // 5. Interior zoom: framed render grows to full screen
+ mm.add('(min-width:901px)',()=>{
+  gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.zoom',start:'top top',end:'+=160%',scrub:.8,pin:true,anticipatePin:1}})
+   .to('.zoom .z-tx',{autoAlpha:0,duration:.25},0.15)
+   .to('#zframe',{width:'100vw',height:'100vh',borderRadius:0,duration:.6},0)
+   .to('#zover',{autoAlpha:1,y:0,duration:.2},0.65);
+ });
+ mm.add('(max-width:900px)',()=>{
+  gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'.zoom',start:'top top',end:'+=120%',scrub:.8,pin:true}})
+   .to('.zoom .z-tx',{autoAlpha:0,duration:.25},0.1)
+   .to('#zframe',{width:'100vw',height:'100vh',borderRadius:0,duration:.6},0)
+   .to('#zover',{autoAlpha:1,duration:.2},0.65);
+ });
+} else {document.querySelectorAll('#words .w').forEach(w=>w.style.color='inherit');document.getElementById('zover').style.opacity=1}
+</script>
+</body>
+</html>

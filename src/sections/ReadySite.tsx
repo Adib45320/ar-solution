@@ -6,11 +6,12 @@ const WA='https://wa.me/8801763636997?text=';
 export const rsOrder=(plan?:string)=>WA+encodeURIComponent(plan?`Hi AR Solution, I want the ReadySite ${plan} plan.`:'Hi AR Solution, I’d like a ReadySite website.');
 
 const templates=[
+  {name:'Real estate developer',desc:'Cinematic scroll storytelling, sideways project gallery, site-visit booking and landowner (joint venture) enquiries on WhatsApp.',img:'/readysite/demos/real-estate/img/picc-waterfront.webp',demo:'/readysite/demos/real-estate/',live:true},
   {name:'Restaurant & café',desc:'Menu with Bangla/English switch, signature dishes, WhatsApp table booking, catering enquiries and map.',img:'/readysite/demos/restaurant/img/hero.webp',demo:'/readysite/demos/restaurant/',live:true},
   {name:'Clinic & doctor',desc:'Doctors, services, visiting hours and appointment requests on WhatsApp.',live:false},
   {name:'Coaching centre',desc:'Courses, batches, teachers, results and admission enquiries.',live:false},
   {name:'Boutique & F-commerce',desc:'Product showcase, prices, size guide and order on WhatsApp or Messenger.',live:false},
-  {name:'Real estate',desc:'Projects, floor plans, location and site-visit booking.',live:false},
+
   {name:'Salon & gym',desc:'Services, packages, trainers or stylists, and booking.',live:false}
 ];
 
