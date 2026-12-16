@@ -59,21 +59,21 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .statement p.big{font-size:clamp(30px,3.6vw,54px);line-height:1.18;letter-spacing:-.02em;font-weight:500}
 .statement .w{color:#3a4048;transition:color .2s}
 /* ---------- 3. Horizontal projects ---------- */
-.hz{position:relative;height:100vh;overflow:hidden;background:var(--ink2)}
-.hz-head{position:absolute;top:13vh;left:5vw;right:5vw;display:flex;justify-content:space-between;align-items:flex-end;z-index:2}
-.hz-head h2{font-size:clamp(40px,5vw,76px);line-height:1}
+.hz{position:relative;height:100vh;overflow:hidden;background:var(--ink2);display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,4vh,48px);padding:96px 0 9vh}
+.hz-head{position:relative;padding:0 5vw;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;z-index:2;flex:none}
+.hz-head h2{font-size:clamp(36px,min(5vw,7vh),76px);line-height:1}
 .hz-head p{max-width:340px;color:var(--mute);font-size:15px}
-.track{position:absolute;left:0;top:34vh;display:flex;gap:28px;padding:0 5vw;will-change:transform}
-.proj{flex:none;width:min(560px,78vw);color:var(--ivory)}
+.track{position:relative;flex:none;display:flex;gap:28px;padding:0 5vw;will-change:transform}
+.proj{flex:none;width:min(560px,78vw,calc((100vh - 400px) * 1.45));color:var(--ivory)}
 .proj .im{position:relative;aspect-ratio:16/11;border-radius:6px;overflow:hidden}
 .proj img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .proj:hover img{transform:scale(1.14)}
 .proj .pill{position:absolute;top:16px;left:16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:99px;background:#0b0d10b3;backdrop-filter:blur(8px)}
 .proj .meta{display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px;gap:20px}
-.proj h3{font-size:34px;line-height:1}
+.proj h3{font-size:clamp(24px,4vh,34px);line-height:1}
 .proj small{color:var(--mute);font-size:14px;display:block;margin-top:6px}
 .proj .visit{font-size:13px;border-bottom:1px solid var(--bronze);padding-bottom:2px;white-space:nowrap}
-.hz-progress{position:absolute;left:5vw;right:5vw;bottom:8vh;height:1px;background:var(--line)}
+.hz-progress{position:absolute;left:5vw;right:5vw;bottom:4vh;height:1px;background:var(--line)}
 .hz-progress i{display:block;height:100%;width:0;background:var(--bronze2)}
 /* ---------- 4. Stacking cards ---------- */
 .stack{padding:150px 0 60px;background:var(--ivory);color:var(--ink)}
@@ -124,7 +124,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 .made{margin-top:40px;text-align:center;font-size:12.5px;color:#6b7179}
 .made a{color:var(--bronze2)}
 .wa{position:fixed;right:20px;bottom:20px;z-index:70;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 40px #25d36650}
-@media(max-width:900px){.links{display:none}.statement .wrap{grid-template-columns:1fr}.card{grid-template-columns:1fr;min-height:auto}.card .im{height:42vh}.split .wrap{grid-template-columns:1fr}.zoom .z-tx{flex-direction:column;justify-content:center;gap:52vh;text-align:center}.zoom .z-tx h2,.zoom .z-tx p{max-width:none}.zoom .frame{width:70vw;height:36vh}.hz-head{flex-direction:column;align-items:flex-start;gap:14px}.track{top:40vh}}
+@media(max-width:900px){.links{display:none}.statement .wrap{grid-template-columns:1fr}.card{grid-template-columns:1fr;min-height:auto}.card .im{height:42vh}.split .wrap{grid-template-columns:1fr}.zoom .z-tx{flex-direction:column;justify-content:center;gap:52vh;text-align:center}.zoom .z-tx h2,.zoom .z-tx p{max-width:none}.zoom .frame{width:70vw;height:36vh}.hz-head{flex-direction:column;align-items:flex-start;gap:10px}}
 @media(max-width:600px){form{grid-template-columns:1fr;padding:26px}.jv{grid-template-columns:1fr}.proj h3{font-size:28px}.reveal .intro{top:20vh}}
 @media(prefers-reduced-motion:reduce){.reveal .outline{display:none}.reveal .fill,.reveal .tag{opacity:1}.reveal .photo{opacity:.25}.statement .w{color:inherit}}
 </style>
