@@ -181,13 +181,31 @@ html[lang=bn] .item h5{font-family:var(--bn);font-weight:700}
 .demo-note a{color:var(--latte);text-decoration:underline}
 .wa-fab{position:fixed;right:18px;bottom:18px;z-index:60;width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .4s,opacity .4s}
 .wa-fab.hide{transform:scale(.6);opacity:0;pointer-events:none}
+
+/* bhar (clay cup) */
+.bhar{display:block;overflow:visible}
+.bhar .steam path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:0;animation:wisp 3.6s ease-in-out infinite}
+.bhar .steam path:nth-child(2){animation-delay:1.2s}.bhar .steam path:nth-child(3){animation-delay:2.4s}
+@keyframes wisp{0%{opacity:0;transform:translateY(14px)}35%{opacity:.55}100%{opacity:0;transform:translateY(-26px)}}
+.bhar.cold-steam .steam{display:none}
+.ld-cup{width:clamp(110px,13vw,170px);margin:0 auto 18px}
+.ld-stack{display:flex;flex-direction:column;align-items:center}
+.cupwrap{width:clamp(150px,17vw,250px);flex:none;position:relative}
+.cupwrap::before{content:"";position:absolute;inset:10% -30% -10%;background:radial-gradient(closest-side,rgba(239,190,130,.22),transparent);pointer-events:none}
+@media(max-width:760px){.cupwrap{width:130px;position:absolute;right:6vw;bottom:14vh}}
+.alive{perspective:900px}
+.alive .bhar{transform-style:preserve-3d;will-change:transform}
+.menu-cup{width:clamp(200px,22vw,320px);position:relative}
+.menu-cup::before{content:"";position:absolute;inset:0 -25% -5%;background:radial-gradient(closest-side,rgba(201,138,85,.25),transparent);pointer-events:none}
+.cup-label{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--latte);min-height:1.2em;margin-top:-6px}
+@media(max-width:900px){.menu-cup{width:200px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.mf .w{opacity:1}}
 </style>
 </head>
 <body class="is-loading">
 
 <div class="loader" id="loader" aria-hidden="true">
-  <div class="ld-mark wide"><span class="ld-out">ADDA</span><span class="ld-fill" id="ldFill">ADDA</span></div>
+  <div class="ld-stack"><div class="ld-cup" data-bhar="ld"></div><div class="ld-mark wide"><span class="ld-out">ADDA</span><span class="ld-fill" id="ldFill">ADDA</span></div></div>
   <div class="ld-foot"><span class="mono" data-en="Brewing your cha…" data-bn="চা বানাচ্ছি…">Brewing your cha…</span><span class="ld-num" id="ldNum">000<sup>%</sup></span></div>
 </div>
 
@@ -224,7 +242,7 @@ html[lang=bn] .item h5{font-family:var(--bn);font-weight:700}
 <section class="day" id="day">
   <div class="day-head mono"><span data-en="(02) — A day in Dhanmondi" data-bn="(০২) — ধানমন্ডিতে একটা দিন">(02) — A day in Dhanmondi</span><span data-en="Keep scrolling →" data-bn="স্ক্রল করতে থাকুন →">Keep scrolling →</span></div>
   <div class="day-track" id="dayTrack">
-    <article class="slot"><span class="num">08</span><div class="txt"><span class="mono" data-en="01 / Morning · 08:00" data-bn="০১ / সকাল · ০৮:০০">01 / Morning · 08:00</span><h3 class="wide"><span data-en="First" data-bn="প্রথম">First</span><em data-en="cup of cha" data-bn="কাপ চা">cup of cha</em></h3><p data-en="The city is still yawning, and the dudh cha is already on the counter. Strong, sweet and exactly how you like it." data-bn="শহর তখনো হাই তুলছে, আর দুধ চা কাউন্টারে রেডি। কড়া, মিষ্টি, ঠিক যেমন আপনি পছন্দ করেন।">The city is still yawning, and the dudh cha is already on the counter. Strong, sweet and exactly how you like it.</p></div></article>
+    <article class="slot"><span class="num">08</span><div class="txt"><span class="mono" data-en="01 / Morning · 08:00" data-bn="০১ / সকাল · ০৮:০০">01 / Morning · 08:00</span><h3 class="wide"><span data-en="First" data-bn="প্রথম">First</span><em data-en="cup of cha" data-bn="কাপ চা">cup of cha</em></h3><p data-en="The city is still yawning, and the dudh cha is already on the counter. Strong, sweet and exactly how you like it." data-bn="শহর তখনো হাই তুলছে, আর দুধ চা কাউন্টারে রেডি। কড়া, মিষ্টি, ঠিক যেমন আপনি পছন্দ করেন।">The city is still yawning, and the dudh cha is already on the counter. Strong, sweet and exactly how you like it.</p></div><div class="cupwrap alive" data-bhar="am"></div></article>
     <article class="slot"><span class="num">13</span><div class="txt"><span class="mono" data-en="02 / Noon · 13:00" data-bn="০২ / দুপুর · ১৩:০০">02 / Noon · 13:00</span><h3 class="wide"><span data-en="Lunch" data-bn="লাঞ্চ">Lunch</span><em data-en="break" data-bn="ব্রেক">break</em></h3><p data-en="A club sandwich, an iced latte and twenty minutes just for you. The office can wait a little." data-bn="একটা ক্লাব স্যান্ডউইচ, আইসড লাতে আর বিশ মিনিট শুধু নিজের জন্য। অফিস একটু অপেক্ষা করুক।">A club sandwich, an iced latte and twenty minutes just for you. The office can wait a little.</p></div></article>
     <article class="slot"><span class="num">18</span><div class="txt"><span class="mono" data-en="03 / Evening · 18:00" data-bn="০৩ / সন্ধ্যা · ১৮:০০">03 / Evening · 18:00</span><h3 class="wide"><span data-en="Adda" data-bn="আড্ডার">Adda</span><em data-en="o'clock" data-bn="সময়">o'clock</em></h3><p data-en="Friends arrive, chairs get pulled closer, singara come out hot. The best conversations start right here." data-bn="বন্ধুরা আসে, চেয়ার কাছে টানা হয়, গরম সিঙ্গারা আসে। সেরা আড্ডাগুলো এখানেই শুরু হয়।">Friends arrive, chairs get pulled closer, singara come out hot. The best conversations start right here.</p></div></article>
     <article class="slot"><span class="num">23</span><div class="txt"><span class="mono" data-en="04 / Night · 23:00" data-bn="০৪ / রাত · ২৩:০০">04 / Night · 23:00</span><h3 class="wide"><span data-en="Adda" data-bn="রাতের">Adda</span><em data-en="after dark" data-bn="আড্ডা">after dark</em></h3><p data-en="The lights go low, the music goes a little louder. The day ends where it started." data-bn="আলো কমে আসে, গান একটু জোরে বাজে। দিন শেষ হয় যেখানে শুরু হয়েছিল।">The lights go low, the music goes a little louder. The day ends where it started.</p></div></article>
@@ -249,6 +267,7 @@ html[lang=bn] .item h5{font-family:var(--bn);font-weight:700}
       <ul class="items" id="items"></ul>
     </div>
     <aside class="menu-side">
+      <div class="menu-cup alive" data-bhar="mn"></div><div class="cup-label" id="cupLabel"></div>
       <svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text font-family="JetBrains Mono,monospace" font-size="13" letter-spacing="4" fill="currentColor"><textPath href="#circ">FRESHLY BREWED • EVERY MORNING • ADDA • DHANMONDI •</textPath></text><path d="M100 88l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#c98a55"/></svg>
       <p class="side-note" data-en="Ask for oat milk, sugar-free and our seasonal specials. Prices include VAT." data-bn="ওট মিল্ক, চিনি ছাড়া আর সিজনাল স্পেশালের কথা জিজ্ঞেস করুন। দামে ভ্যাট যুক্ত।">Ask for oat milk, sugar-free and our seasonal specials. Prices include VAT.</p>
       <a class="order" target="_blank" rel="noopener" id="orderBtn" data-en="Order on WhatsApp ↗" data-bn="হোয়াটসঅ্যাপে অর্ডার ↗">Order on WhatsApp ↗</a>
@@ -309,8 +328,8 @@ const sig=[
  {en:'Cold brew tonic',bn:'কোল্ড ব্রু টনিক',p:340,bg:'#0f6b73',liq:'#5a3420',cold:1},
  {en:'Hot chocolate',bn:'হট চকলেট',p:260,bg:'#5a2f1d',liq:'#7a4126'}];
 const menu=[
- {en:'Hot',bn:'গরম',items:[['Dudh cha','দুধ চা','Strong, sweet, classic','কড়া, মিষ্টি, ক্লাসিক',50],['Malai cha','মালাই চা','With a thick layer of malai','ঘন মালাইয়ের সাথে',90],['Espresso','এসপ্রেসো','Short, strong, exact','ছোট, কড়া, নিখুঁত',180],['Cappuccino','ক্যাপুচিনো','Silky foam, bold taste','মসৃণ ফোম, কড়া স্বাদ',260],['Flat white','ফ্ল্যাট হোয়াইট','Double shot, thin foam','ডাবল শট, পাতলা ফোম',280]]},
- {en:'Cold',bn:'ঠান্ডা',items:[['Iced latte','আইসড লাতে','Espresso over ice and milk','বরফ আর দুধে এসপ্রেসো',280],['Cold brew','কোল্ড ব্রু','Steeped for 18 hours','১৮ ঘণ্টা ধরে তৈরি',300],['Mango lassi','ম্যাঙ্গো লাচ্ছি','Rajshahi mango, thick yoghurt','রাজশাহীর আম, ঘন দই',220],['Lemon mint cooler','লেমন মিন্ট কুলার','Fresh lemon, mint, soda','তাজা লেবু, পুদিনা, সোডা',180]]},
+ {en:'Hot',bn:'গরম',items:[['Dudh cha','দুধ চা','Strong, sweet, classic','কড়া, মিষ্টি, ক্লাসিক',50,'#d6ad80'],['Malai cha','মালাই চা','With a thick layer of malai','ঘন মালাইয়ের সাথে',90,'#ecd6b0'],['Espresso','এসপ্রেসো','Short, strong, exact','ছোট, কড়া, নিখুঁত',180,'#4a2614'],['Cappuccino','ক্যাপুচিনো','Silky foam, bold taste','মসৃণ ফোম, কড়া স্বাদ',260,'#e9d3b4'],['Flat white','ফ্ল্যাট হোয়াইট','Double shot, thin foam','ডাবল শট, পাতলা ফোম',280,'#b88558']]},
+ {en:'Cold',bn:'ঠান্ডা',items:[['Iced latte','আইসড লাতে','Espresso over ice and milk','বরফ আর দুধে এসপ্রেসো',280,'#b98d63'],['Cold brew','কোল্ড ব্রু','Steeped for 18 hours','১৮ ঘণ্টা ধরে তৈরি',300,'#3a1d0e'],['Mango lassi','ম্যাঙ্গো লাচ্ছি','Rajshahi mango, thick yoghurt','রাজশাহীর আম, ঘন দই',220,'#f3bf3f'],['Lemon mint cooler','লেমন মিন্ট কুলার','Fresh lemon, mint, soda','তাজা লেবু, পুদিনা, সোডা',180,'#cfe27c']]},
  {en:'Bites',bn:'খাবার',items:[['Singara (2 pcs)','সিঙ্গারা (২ পিস)','Hot, every evening from 5','গরম, প্রতিদিন বিকেল ৫টা থেকে',60],['Chicken club sandwich','চিকেন ক্লাব স্যান্ডউইচ','Toasted, with fries','টোস্টেড, ফ্রাইসসহ',380],['Butter croissant','বাটার ক্রোয়াসাঁ','Baked every morning','প্রতিদিন সকালে বেক করা',220],['Brownie','ব্রাউনি','Warm, with a scoop of ice cream','গরম, এক স্কুপ আইসক্রিমসহ',240]]}];
 let tab=0;
 
@@ -339,12 +358,39 @@ function render(){
 function renderMenu(){
   document.getElementById('tabs').innerHTML=menu.map((m,i)=>'<button class="tab mono'+(i===tab?' on':'')+'" role="tab" aria-selected="'+(i===tab)+'" data-i="'+i+'">'+m[lang]+'<sup>'+num(String(m.items.length).padStart(2,'0'))+'</sup></button>').join('');
   const L=lang==='en'?0:1;
-  document.getElementById('items').innerHTML=menu[tab].items.map(it=>'<li class="item"><h5>'+it[L]+'</h5><span class="d">'+it[2+L]+'</span><span class="p">৳'+num(it[4])+'</span></li>').join('');
+  document.getElementById('items').innerHTML=menu[tab].items.map(it=>'<li class="item" data-c="'+(it[5]||'')+'" data-n="'+it[L]+'"><h5>'+it[L]+'</h5><span class="d">'+it[2+L]+'</span><span class="p">৳'+num(it[4])+'</span></li>').join('');
+  const f=document.querySelector('#items .item[data-c^="#"]');if(f&&window.__cupSwap)window.__cupSwap(f.dataset.c,f.dataset.n);
   if(window.gsap&&!reduce)gsap.from('#items .item',{y:24,opacity:0,duration:.6,stagger:.06,ease:'power3.out'});
 }
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=+b.dataset.i;renderMenu()});
 document.getElementById('lang').addEventListener('click',()=>{lang=lang==='en'?'bn':'en';render();setupWords()});
 
+
+/* bhar svg (drawn, no photo) */
+function bhar(id){
+  const ribs=[];for(let k=0;k<15;k++){const x=50+k*7.3;ribs.push('<path d="M'+x+' 132 L'+(x+(100-x)*0.12)+' 206" />')}
+  return '<svg class="bhar" viewBox="0 0 200 250" role="img" aria-label="Clay cup of milk tea">'+
+  '<defs><linearGradient id="clay'+id+'" x1="0" x2="1"><stop offset="0" stop-color="#7d3b1d"/><stop offset=".28" stop-color="#c8774a"/><stop offset=".45" stop-color="#d98d5d"/><stop offset=".8" stop-color="#a95a32"/><stop offset="1" stop-color="#6e3317"/></linearGradient>'+
+  '<radialGradient id="tea'+id+'" cx=".45" cy=".4" r=".7"><stop class="s0" offset="0" style="stop-color:#ecd2ad"/><stop class="s1" offset=".7" style="stop-color:#d1a679"/><stop class="s2" offset="1" style="stop-color:#a87a52"/></radialGradient>'+
+  '<clipPath id="mouth'+id+'"><ellipse cx="100" cy="62" rx="57" ry="12"/></clipPath>'+
+  '<clipPath id="body'+id+'"><path d="M40 62 L58 214 Q100 230 142 214 L160 62 Z"/></clipPath>'+
+  '<filter id="blur'+id+'" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter></defs>'+
+  '<g class="steam" filter="url(#blur'+id+')"><path d="M86 52 C74 34 98 24 86 4"/><path d="M104 50 C116 32 92 20 106 -2"/><path d="M118 54 C110 40 128 30 120 12"/></g>'+
+  '<ellipse cx="100" cy="226" rx="70" ry="10" fill="rgba(0,0,0,.35)"/>'+
+  '<path d="M40 62 L58 214 Q100 230 142 214 L160 62 Z" fill="url(#clay'+id+')"/>'+
+  '<g clip-path="url(#body'+id+')" stroke="rgba(60,22,8,.45)" stroke-width="2.2">'+ribs.join('')+'</g>'+
+  '<path clip-path="url(#body'+id+')" d="M44 128 '+Array.from({length:14},(_,k)=>'l4 -6 l4 6').join(' ')+' l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6" fill="none" stroke="rgba(70,26,10,.55)" stroke-width="2"/>'+
+  '<path d="M48 118 L152 118" stroke="rgba(255,210,170,.25)" stroke-width="1.5"/>'+
+  '<ellipse cx="100" cy="62" rx="60" ry="13.5" fill="#5a2a12"/>'+
+  '<g clip-path="url(#mouth'+id+')"><g class="slosh"><g class="tea"><ellipse cx="100" cy="64" rx="55" ry="10.5" fill="url(#tea'+id+')"/>'+
+  '<g fill="rgba(255,248,235,.75)"><circle cx="74" cy="62" r="1.6"/><circle cx="80" cy="66" r="1.2"/><circle cx="118" cy="60" r="1.4"/><circle cx="128" cy="65" r="1.1"/><circle cx="96" cy="58" r="1"/><circle cx="108" cy="67" r="1.5"/><circle cx="88" cy="61" r="1"/><circle cx="136" cy="62" r="1"/></g>'+
+  '<ellipse cx="100" cy="62" rx="44" ry="7" fill="none" stroke="rgba(255,245,225,.35)" stroke-width="2"/></g></g></g>'+
+  '<ellipse cx="100" cy="62" rx="60" ry="13.5" fill="none" stroke="#e3a27a" stroke-width="4"/>'+
+  '<path d="M56 74 Q62 150 70 206" stroke="rgba(255,225,190,.28)" stroke-width="6" fill="none" stroke-linecap="round"/>'+
+  '<rect class="pour" x="96" y="-60" width="8" height="122" rx="4" fill="#c99a6b" opacity="0"/>'+
+  '</svg>';
+}
+document.querySelectorAll('[data-bhar]').forEach(el=>el.innerHTML=bhar(el.dataset.bhar));
 /* clock */
 function tick(){const s=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Dhaka',hour:'2-digit',minute:'2-digit'});document.getElementById('clock').textContent=num(s)}
 tick();setInterval(tick,15000);
@@ -366,9 +412,10 @@ let lenis;
 if(!reduce&&window.Lenis){lenis=new Lenis({duration:1.15,smoothWheel:true,anchors:{offset:0}});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(tm=>lenis.raf(tm*1000));gsap.ticker.lagSmoothing(0);lenis.stop()}
 
 // loader
-const ld={v:0};
+const ld={v:0};const ldTea=document.querySelector('.ld-cup .tea'),ldPour=document.querySelector('.ld-cup .pour');gsap.set('.ld-cup .steam',{opacity:0});
 const loadTl=gsap.timeline({onComplete:()=>{document.body.classList.remove('is-loading');lenis&&lenis.start()}});
-loadTl.to(ld,{v:100,duration:reduce?.2:2.1,ease:'power2.inOut',onUpdate:()=>{document.getElementById('ldNum').innerHTML=num(String(Math.round(ld.v)).padStart(3,'0'))+'<sup>%</sup>';document.getElementById('ldFill').style.clipPath='inset('+(100-ld.v)+'% 0 0 0)'}})
+loadTl.to(ld,{v:100,duration:reduce?.2:2.1,ease:'power2.inOut',onUpdate:()=>{document.getElementById('ldNum').innerHTML=num(String(Math.round(ld.v)).padStart(3,'0'))+'<sup>%</sup>';document.getElementById('ldFill').style.clipPath='inset('+(100-ld.v)+'% 0 0 0)';const k=ld.v/100;ldTea.setAttribute('transform','translate(0,'+(26*(1-k))+') translate(100 64) scale('+(.55+.45*k)+') translate(-100 -64)');ldPour.setAttribute('opacity',k<.96?1:0)}})
+ .to('.ld-cup .steam',{opacity:1,duration:.4})
  .to('#loader',{yPercent:-100,duration:.9,ease:'power4.inOut'},'+=.15')
  .from('.hero-mark .ch',{yPercent:100,opacity:0,stagger:.08,duration:1.1,ease:'expo.out'},'-=.45')
  .from('.hero-meta,.hero-foot',{opacity:0,y:20,duration:.8,stagger:.1},'-=.8')
@@ -398,6 +445,60 @@ if(!reduce){
   });
 }else{document.getElementById('dayTrack').style.cssText='flex-direction:column;width:100%;height:auto';document.getElementById('day').style.height='auto'}
 
+// morning cup: pours and fills when the day section arrives
+{const tea=document.querySelector('.cupwrap .tea'),pour=document.querySelector('.cupwrap .pour'),st=document.querySelector('.cupwrap .steam');
+ const st0={v:0};gsap.set(st,{opacity:0});
+ const cupTl=gsap.timeline({paused:true})
+  .set(pour,{attr:{opacity:1}})
+  .to(st0,{v:1,duration:1.6,ease:'power1.inOut',onUpdate:()=>tea.setAttribute('transform','translate(0,'+(26*(1-st0.v))+') translate(100 64) scale('+(.55+.45*st0.v)+') translate(-100 -64)')})
+  .set(pour,{attr:{opacity:0}})
+  .to(st,{opacity:1,duration:.6});
+ tea.setAttribute('transform','translate(0,26) translate(100 64) scale(.55) translate(-100 -64)');
+ ScrollTrigger.create({trigger:'#day',start:'top 60%',onEnter:()=>cupTl.restart(),onLeaveBack:()=>cupTl.pause(0)});}
+
+// ===== living cups: 3D tilt toward the pointer + liquid slosh + drink swap =====
+function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const m=v=>Math.max(0,Math.min(255,Math.round(f>1?v+(255-v)*(f-1):v*f)));return '#'+[m(r),m(g),m(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
+const cups=[...document.querySelectorAll('.alive')].map(w=>{
+  const svg=w.querySelector('.bhar'),sl=w.querySelector('.slosh');
+  gsap.set(sl,{svgOrigin:'100 62'});
+  return {w,svg,sl,rx:gsap.quickTo(svg,'rotationX',{duration:.9,ease:'power3'}),ry:gsap.quickTo(svg,'rotationY',{duration:.9,ease:'power3'}),
+    rz:gsap.quickTo(svg,'rotation',{duration:1.1,ease:'power3'}),sr:gsap.quickTo(sl,'rotation',{duration:1.6,ease:'elastic.out(1,0.3)'}),
+    sx:gsap.quickTo(sl,'x',{duration:1.6,ease:'elastic.out(1,0.3)'})};
+});
+let lastX=innerWidth/2,vel=0,idle;
+addEventListener('pointermove',e=>{
+  const nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;
+  vel=Math.max(-1,Math.min(1,(e.clientX-lastX)/30));lastX=e.clientX;
+  cups.forEach(c=>{c.ry(nx*36);c.rx(-ny*22);c.rz(nx*6);c.sr(-vel*14-nx*8);c.sx(vel*4)});
+  clearTimeout(idle);idle=setTimeout(()=>cups.forEach(c=>{c.sr(-lastX/innerWidth*8+4);c.sx(0)}),120);
+},{passive:true});
+// gentle idle float + scroll sway (touch screens too)
+cups.forEach((c,i)=>{
+  gsap.to(c.w,{y:-10,duration:2.4+i*.3,ease:'sine.inOut',yoyo:true,repeat:-1});
+  ScrollTrigger.create({trigger:c.w,start:'top bottom',end:'bottom top',onUpdate:st=>{const v=Math.max(-1,Math.min(1,st.getVelocity()/2500));c.sr(v*12);c.rx(v*-14)}});
+});
+// menu cup: entrance + drink swap on hover
+const mc=cups.find(c=>c.w.classList.contains('menu-cup'));
+if(mc){
+  gsap.from(mc.w,{yPercent:40,rotation:-18,opacity:0,duration:1.3,ease:'expo.out',scrollTrigger:{trigger:'#menu',start:'top 70%'}});
+  const stops=[...mc.svg.querySelectorAll('stop.s0,stop.s1,stop.s2')],tea=mc.svg.querySelector('.tea'),label=document.getElementById('cupLabel');
+  let cur='#d6ad80';
+  const swap=(col,name)=>{
+    if(!col||col===cur){label.textContent=name||'';return}cur=col;label.textContent=name||'';
+    const tl=gsap.timeline();
+    tl.to(tea,{scaleY:.3,y:10,duration:.22,ease:'power2.in',svgOrigin:'100 64'})
+      .to(stops[0],{stopColor:shade(col,1.18),duration:.01})
+      .to(stops[1],{stopColor:col,duration:.01},'<')
+      .to(stops[2],{stopColor:shade(col,.72),duration:.01},'<')
+      .to(tea,{scaleY:1,y:0,duration:.9,ease:'elastic.out(1,0.35)'})
+      .fromTo(mc.sl,{rotation:-10},{rotation:0,duration:1.2,ease:'elastic.out(1,0.3)'},'<');
+    gsap.fromTo(mc.svg.querySelector('.steam'),{opacity:0},{opacity:/(lassi|lemon|iced|cold|লাচ্ছি|কুলার|আইসড|কোল্ড)/i.test(name)?0:1,duration:.6});
+  };
+  const items=document.getElementById('items');
+  items.addEventListener('pointerover',e=>{const li=e.target.closest('.item');if(li)swap(li.dataset.c,li.dataset.n)});
+  items.addEventListener('click',e=>{const li=e.target.closest('.item');if(li)swap(li.dataset.c,li.dataset.n)});
+  window.__cupSwap=swap;
+}
 // menu heading
 gsap.from('#menuH .ln > span',{yPercent:110,duration:1,stagger:.12,ease:'expo.out',scrollTrigger:{trigger:'#menuH',start:'top 80%'}});
 gsap.from('.visit h2',{y:60,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.visit',start:'top 75%'}});
