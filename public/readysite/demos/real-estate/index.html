@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Meridian Developments — Homes in Gulshan, Banani & Bashundhara | Demo by AR Solution</title>
+<title>Meridian Developments, Homes in Gulshan, Banani & Bashundhara | Demo by AR Solution</title>
 <meta name="description" content="Real estate website demo by AR Solution with cinematic scroll storytelling, project gallery, site-visit booking and landowner enquiries. Renders by CCUBE ArchViz."/>
 <meta name="robots" content="noindex,follow"/>
 <meta name="theme-color" content="#0b0d10"/>
@@ -44,6 +44,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .reveal .shade{position:absolute;inset:0;background:linear-gradient(180deg,#0b0d10cc 0%,#0b0d1033 30%,#0b0d1022 60%,#0b0d10aa 100%)}
 .reveal .intro{position:absolute;left:0;right:0;top:24vh;z-index:3;text-align:center}
 .reveal .intro h1{font-size:clamp(52px,8.4vw,132px);line-height:.95;text-shadow:0 10px 60px #0006}
+.reveal .intro .eyebrow{color:#fff;font-size:14px;letter-spacing:.08em;text-transform:none;text-shadow:0 1px 12px #000c}
 .reveal .intro p{margin:22px auto 30px;max-width:520px;color:#ebe6dc;font-size:17px}
 .reveal .intro .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .reveal svg{position:absolute;z-index:2;left:50%;top:50%;width:min(90vw,1400px);transform:translate(-50%,-50%);overflow:visible}
@@ -87,7 +88,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .card h3{font-size:clamp(34px,3.6vw,58px);line-height:1.02;margin:16px 0 18px}
 .card p{color:#4e535a;max-width:440px}
 .card ul{list-style:none;padding:0;display:grid;gap:10px;font-size:14px;color:#33373c}
-.card li{display:flex;gap:10px}.card li:before{content:'—';color:var(--bronze)}
+.card li{display:flex;gap:10px}.card li:before{content:'·';color:var(--bronze)}
 .card .im{position:relative;overflow:hidden}
 .card .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* ---------- 5. Interior zoom ---------- */
@@ -221,7 +222,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 
 <footer><div class="wrap">
  <div><div class="logo">MERIDIAN<small>DEVELOPMENTS</small></div><p style="margin-top:14px">Head office: Gulshan Avenue, Dhaka (sample address)</p></div>
- <div>Saturday – Thursday · 10am – 7pm<br/><a class="wa-link" data-msg="Hello Meridian" href="#">WhatsApp</a> · <a href="#" onclick="return false">Facebook</a> · <a href="#" onclick="return false">YouTube</a></div>
+ <div>Saturday – Thursday · 10am – 7pm<br/><a class="wa-link" data-msg="Hello Meridian" href="#">WhatsApp</a> · Your Facebook and YouTube links</div>
 </div>
 <p class="made">Meridian Developments is a fictional developer and all figures are samples. Website demo by <a href="/">AR Solution</a> · Renders by <a href="/visualization/">CCUBE ArchViz</a></p>
 </footer>
@@ -236,7 +237,7 @@ const WA='8801763636997';const wa=t=>'https://wa.me/'+WA+'?text='+encodeURICompo
 document.querySelectorAll('.wa-link').forEach(a=>{a.href=wa(a.dataset.msg);a.target='_blank';a.rel='noopener'});
 const form=document.getElementById('f');let mode='buy';
 form.querySelectorAll('.tabsw button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;form.classList.toggle('land',mode==='land');form.querySelectorAll('.tabsw button').forEach(x=>x.classList.toggle('on',x===b))});
-form.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(form));const msg=mode==='buy'?`Site visit request — Meridian\nName: ${v.name}\nPhone: ${v.phone}\nProject: ${v.project}\nDate: ${v.date||'flexible'}\nBudget: ${v.budget}${v.note?'\nNote: '+v.note:''}`:`Landowner enquiry — Meridian\nName: ${v.name}\nPhone: ${v.phone}\nLand: ${v.land}\nSize: ${v.katha} katha${v.note?'\nNote: '+v.note:''}`;window.open(wa(msg),'_blank','noopener')};
+form.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(form));const msg=mode==='buy'?`Site visit request, Meridian\nName: ${v.name}\nPhone: ${v.phone}\nProject: ${v.project}\nDate: ${v.date||'flexible'}\nBudget: ${v.budget}${v.note?'\nNote: '+v.note:''}`:`Landowner enquiry, Meridian\nName: ${v.name}\nPhone: ${v.phone}\nLand: ${v.land}\nSize: ${v.katha} katha${v.note?'\nNote: '+v.note:''}`;window.open(wa(msg),'_blank','noopener')};
 const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
 // split statement into words
 const W=document.getElementById('words');W.innerHTML=W.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');

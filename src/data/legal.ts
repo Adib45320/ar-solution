@@ -12,7 +12,7 @@ export const legalDocuments:Record<'privacy'|'terms'|'rights',Document> = {
    {id:'information',title:'Information involved',paragraphs:[
     'If you prepare an enquiry, you may enter your name, email address, company, chosen service and project description. The current website composes the message in your browser; it does not itself submit the information to an AR Solution database or automatically email it to us.',
     'If you choose to send the prepared message by email or WhatsApp, the message is handled through that service and reaches us only if you complete the sending process.',
-    'When the site loads, the hosting or delivery provider may process technical information such as IP address, browser details, request times and security or diagnostic logs. Google Fonts may receive technical connection information when fonts are fetched.'
+    'When the site loads, the hosting or delivery provider may process technical information such as IP address, browser details, request times and security or diagnostic logs. Fonts are served from this website, not from a third party.'
    ]},
    {id:'use',title:'Why information is used',paragraphs:[
     'When you contact us, we use the information you send to review and respond to your request, discuss potential services and maintain relevant business records.',
@@ -85,7 +85,7 @@ export const legalDocuments:Record<'privacy'|'terms'|'rights',Document> = {
     'Nothing on this page overrides ownership, licence, usage or portfolio rights agreed separately with a client or collaborator.'
    ]},
    {id:'brands',title:'Client names, logos and marks',paragraphs:[
-    'Client and collaborator names, logos, trademarks and other brand identifiers are the property of their respective owners. They are displayed, where appropriate, to identify work, collaborations or references—not to claim ownership.',
+    'Client and collaborator names, logos, trademarks and other brand identifiers are the property of their respective owners. They are displayed, where appropriate, to identify work, collaborations or references, not to claim ownership.',
     'Inclusion does not by itself imply a brand has sponsored, certified or endorsed AR Solution. Brand materials should be published only when the intended use has appropriate permission or another lawful basis.'
    ]},
    {id:'visuals',title:'Images, videos and project previews',paragraphs:[

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Dum Ghor — Kacchi & Biryani House, Dhanmondi | ReadySite demo</title>
+<title>Dum Ghor, Kacchi & Biryani House, Dhanmondi | ReadySite demo</title>
 <meta name="description" content="ReadySite restaurant template demo by AR Solution: a kacchi and biryani house website with menu, reservations on WhatsApp, catering and location."/>
 <meta name="robots" content="noindex,follow"/>
 <meta name="theme-color" content="#16110c"/>
@@ -81,11 +81,10 @@ section{padding:110px 0}
 .note{margin-top:30px;font-size:14px;color:var(--muted)}
 /* order strip */
 .order{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.order a{display:block;padding:30px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(160deg,#2a1f16,#1d1610);transition:border-color .3s,transform .3s}
+.order a,.order div.rv:not(.head){display:block;padding:30px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(160deg,#2a1f16,#1d1610);transition:border-color .3s,transform .3s}
 .order a:hover{border-color:#e8a33d88;transform:translateY(-4px)}
 .order b{display:block;font-size:22px;margin:16px 0 6px;font-family:Fraunces,serif}
 .order small{color:var(--muted);font-size:14px}
-.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#e8a33d1f;color:var(--saffron2);font-size:22px}
 /* catering */
 .cater{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
 .cater .im{border-radius:24px;overflow:hidden;aspect-ratio:4/3}
@@ -137,7 +136,7 @@ footer .logo{color:var(--cream);margin-bottom:10px}
 </style>
 </head>
 <body>
-<div class="demo" data-en="This is a ReadySite demo by AR Solution — get a website like this for your restaurant in 48 hours." data-bn="এটি AR Solution-এর ReadySite ডেমো — ৪৮ ঘণ্টায় আপনার রেস্টুরেন্টের জন্য এমন ওয়েবসাইট নিন।">This is a ReadySite demo by AR Solution — get a website like this for your restaurant in 48 hours.</div>
+<div class="demo" data-en="This is a ReadySite demo by AR Solution. Get a website like this for your restaurant in 48 hours." data-bn="এটি AR Solution-এর ReadySite ডেমো। ৪৮ ঘণ্টায় আপনার রেস্টুরেন্টের জন্য এমন ওয়েবসাইট নিন।">This is a ReadySite demo by AR Solution. Get a website like this for your restaurant in 48 hours.</div>
 <p class="demo" style="padding-top:0"><a href="/readysite/" data-en="See ReadySite plans →" data-bn="ReadySite প্ল্যান দেখুন →">See ReadySite plans →</a></p>
 
 <nav><div class="wrap">
@@ -149,7 +148,7 @@ footer .logo{color:var(--cream);margin-bottom:10px}
 <header class="hero" id="top">
  <img src="img/hero.webp" alt="Mutton kacchi in a large handi with cashews and mint" fetchpriority="high"/>
  <div class="wrap">
-  <span class="eyebrow" data-en="Dhanmondi · Since 2019" data-bn="ধানমন্ডি · ২০১৯ থেকে">Dhanmondi · Since 2019</span>
+  <span class="eyebrow" data-en="Dhanmondi, Dhaka" data-bn="ধানমন্ডি, ঢাকা">Dhanmondi, Dhaka</span>
   <h1 class="serif" data-en-html="Slow-cooked kacchi, <em>the old Dhaka way.</em>" data-bn-html="ধীরে রান্না কাচ্চি, <em>পুরান ঢাকার স্বাদে।</em>">Slow-cooked kacchi, <em>the old Dhaka way.</em></h1>
   <p data-en="Mutton kacchi sealed in the handi for three hours, tehari, kebabs and borhani. Dine in, take away or order to your door." data-bn="তিন ঘণ্টা হাঁড়িতে দমে রান্না মাটন কাচ্চি, তেহারি, কাবাব আর বোরহানি। বসে খান, নিয়ে যান বা বাসায় অর্ডার করুন।">Mutton kacchi sealed in the handi for three hours, tehari, kebabs and borhani. Dine in, take away or order to your door.</p>
   <div class="row"><a class="btn btn-gold" href="#reserve" data-en="Book a table" data-bn="টেবিল বুক করুন">Book a table</a><a class="btn btn-ghost" href="#menu" data-en="See the menu" data-bn="মেনু দেখুন">See the menu</a></div>
@@ -177,9 +176,9 @@ footer .logo{color:var(--cream);margin-bottom:10px}
 <section><div class="wrap">
  <div class="head rv"><div><span class="eyebrow" data-en="Order your way" data-bn="যেভাবে খুশি অর্ডার">Order your way</span><h2 class="serif" data-en="Hot kacchi, wherever you are." data-bn="গরম কাচ্চি, যেখানেই থাকুন।">Hot kacchi, wherever you are.</h2></div></div>
  <div class="order">
-  <a class="rv wa-link" data-msg="Hi Dum Ghor, I’d like to order for delivery." href="#"><span class="ico">✆</span><b data-en="WhatsApp order" data-bn="হোয়াটসঅ্যাপ অর্ডার">WhatsApp order</b><small data-en="Send your order, we confirm in minutes." data-bn="অর্ডার পাঠান, কয়েক মিনিটে কনফার্ম।">Send your order, we confirm in minutes.</small></a>
-  <a class="rv" href="#" onclick="return false"><span class="ico">🛵</span><b data-en="Delivery apps" data-bn="ডেলিভারি অ্যাপ">Delivery apps</b><small data-en="Find us on foodpanda and Pathao Food." data-bn="foodpanda ও Pathao Food-এ পাবেন।">Find us on foodpanda and Pathao Food.</small></a>
-  <a class="rv" href="#visit"><span class="ico">🥡</span><b data-en="Take away" data-bn="টেক অ্যাওয়ে">Take away</b><small data-en="Call ahead and skip the queue." data-bn="আগে কল করুন, লাইনে দাঁড়াতে হবে না।">Call ahead and skip the queue.</small></a>
+  <a class="rv wa-link" data-msg="Hi Dum Ghor, I’d like to order for delivery." href="#"><b data-en="WhatsApp order" data-bn="হোয়াটসঅ্যাপ অর্ডার">WhatsApp order</b><small data-en="Send your order, we confirm in minutes." data-bn="অর্ডার পাঠান, কয়েক মিনিটে কনফার্ম।">Send your order, we confirm in minutes.</small></a>
+  <div class="rv"><b data-en="Delivery apps" data-bn="ডেলিভারি অ্যাপ">Delivery apps</b><small data-en="Your foodpanda and Pathao Food links go here." data-bn="আপনার foodpanda ও Pathao Food লিংক এখানে থাকবে।">Your foodpanda and Pathao Food links go here.</small></div>
+  <a class="rv" href="#visit"><b data-en="Take away" data-bn="টেক অ্যাওয়ে">Take away</b><small data-en="Call ahead and skip the queue." data-bn="আগে কল করুন, লাইনে দাঁড়াতে হবে না।">Call ahead and skip the queue.</small></a>
  </div>
 </div></section>
 
@@ -232,7 +231,7 @@ footer .logo{color:var(--cream);margin-bottom:10px}
 
 <footer><div class="wrap">
  <div><div class="logo serif"><i></i>Dum Ghor</div><span data-en="Kacchi & biryani house · Dhanmondi, Dhaka" data-bn="কাচ্চি ও বিরিয়ানি হাউস · ধানমন্ডি, ঢাকা">Kacchi & biryani house · Dhanmondi, Dhaka</span></div>
- <div><span data-en="Open daily 12pm – 11pm" data-bn="প্রতিদিন দুপুর ১২টা – রাত ১১টা">Open daily 12pm – 11pm</span><br/><a class="wa-link" data-msg="Hi Dum Ghor!" href="#">WhatsApp</a> · <a href="#" onclick="return false">Facebook</a> · <a href="#" onclick="return false">Instagram</a></div>
+ <div><span data-en="Open daily 12pm – 11pm" data-bn="প্রতিদিন দুপুর ১২টা – রাত ১১টা">Open daily 12pm – 11pm</span><br/><a class="wa-link" data-msg="Hi Dum Ghor!" href="#">WhatsApp</a> · Your Facebook and Instagram links</div>
 </div>
 <p class="made"><span data-en="Dum Ghor is a fictional restaurant. Demo website by" data-bn="Dum Ghor একটি কাল্পনিক রেস্টুরেন্ট। ডেমো ওয়েবসাইট তৈরি করেছে">Dum Ghor is a fictional restaurant. Demo website by</span> <a href="/readysite/">ReadySite · AR Solution</a> · <span data-en="Photos: Pexels" data-bn="ছবি: Pexels">Photos: Pexels</span></p>
 </footer>
