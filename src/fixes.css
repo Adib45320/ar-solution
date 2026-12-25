@@ -76,7 +76,7 @@
  .hero{height:auto;min-height:0;padding:140px 0 96px}
  .hero-content{padding:0}
  .hero h1{font-size:clamp(54px,17vw,82px)}
- .backdrop-threads{opacity:.5}
+
  .hero .ar-primary,.hero .secondary,.ar-primary,.secondary{font-size:16px!important;padding-inline:22px!important}
  .button-row{width:100%}
  .wa-fab{display:none}
@@ -102,4 +102,4 @@
 .rs-templates>div:nth-child(3){grid-column:1/-1}
 .rs-templates{grid-template-columns:repeat(4,1fr)}
 @media(max-width:1100px){.rs-templates{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.rs-templates{grid-template-columns:1fr}.backdrop-threads{opacity:.32}.tunnel-content h2{font-size:clamp(34px,9.6vw,60px)}}
+@media(max-width:700px){.rs-templates{grid-template-columns:1fr}.tunnel-content h2{font-size:clamp(34px,9.6vw,60px)}}
