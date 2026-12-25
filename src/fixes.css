@@ -103,3 +103,10 @@
 .rs-templates{grid-template-columns:repeat(4,1fr)}
 @media(max-width:1100px){.rs-templates{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.rs-templates{grid-template-columns:1fr}.tunnel-content h2{font-size:clamp(34px,9.6vw,60px)}}
+/* Keep hero text readable while the lines run at full strength. */
+.backdrop-threads{-webkit-mask-image:linear-gradient(transparent,#000 110px);mask-image:linear-gradient(transparent,#000 110px)}
+@media(max-width:700px){
+ .hero-content:before{content:'';position:absolute;z-index:-1;inset:-20px -10% -10px;background:radial-gradient(ellipse 75% 58% at 35% 56%,#030715d9 35%,transparent 100%)}
+ .hero-description{color:#fff!important}
+ .hero .secondary{background:#07152ce6}
+}
